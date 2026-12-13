@@ -1,0 +1,858 @@
+{
+ "meta": {
+  "rules": {
+   "reader": "hand-written text rules"
+  },
+  "vlm": {
+   "model": "qwen3-vl-2b-nothink",
+   "ollama": "0.17.4",
+   "wall_clock_s": 1081,
+   "queues": {
+    "invoices_digital": "714f64bc-f5f5-4e9d-8440-fd7bb290b840",
+    "invoices_scanned": "57055e46-9c4e-4183-b054-be28c6522de0",
+    "delivery_notes": "0b8075de-3b75-4578-a319-d1c4e989aad9"
+   }
+  }
+ },
+ "scores": {
+  "rules": {
+   "summary": {
+    "field_accuracy": 0.8130841121495327,
+    "fields": "87/107",
+    "text_number_accuracy": 0.8404255319148937,
+    "text_number_fields": "79/94",
+    "visual_accuracy": 0.6153846153846154,
+    "visual_fields": "8/13",
+    "known_layout": "61/64 (95.3%)",
+    "new_layout": "26/43 (60.5%)",
+    "documents_all_fields_correct": "3/10",
+    "problems_caught": "6/6",
+    "problem_recall": 1.0,
+    "review_precision": 0.7142857142857143,
+    "review_recall": 1.0,
+    "review_confusion": {
+     "tp": 5,
+     "fp": 2,
+     "fn": 0,
+     "tn": 3
+    },
+    "routing_correct": "8/10",
+    "blocking_false_alarms": 9,
+    "tva_at_risk_da": 456832.2,
+    "tva_caught_da": 456832.2,
+    "tva_documents": "4/4",
+    "grounded": "n/a",
+    "median_seconds": 0.1,
+    "repair_calls": 0
+   },
+   "by_queue": {
+    "invoices_digital": {
+     "total": 44,
+     "correct": 39,
+     "median_s": 0.1
+    },
+    "invoices_scanned": {
+     "total": 33,
+     "correct": 26,
+     "median_s": 3.4
+    },
+    "delivery_notes": {
+     "total": 30,
+     "correct": 22,
+     "median_s": 0.1
+    }
+   },
+   "by_field": {
+    "delivery_note:carrier_name": {
+     "total": 3,
+     "correct": 3
+    },
+    "delivery_note:customer_name": {
+     "total": 3,
+     "correct": 2,
+     "missed": 1
+    },
+    "delivery_note:delivery_date": {
+     "total": 3,
+     "correct": 2,
+     "missed": 1
+    },
+    "delivery_note:delivery_note_number": {
+     "total": 3,
+     "correct": 2,
+     "missed": 1
+    },
+    "delivery_note:has_signature": {
+     "total": 3,
+     "correct": 0,
+     "missed": 3
+    },
+    "delivery_note:has_stamp": {
+     "total": 3,
+     "correct": 3
+    },
+    "delivery_note:po_number": {
+     "total": 3,
+     "correct": 3
+    },
+    "delivery_note:supplier_name": {
+     "total": 3,
+     "correct": 3
+    },
+    "delivery_note:total_packages": {
+     "total": 3,
+     "correct": 2,
+     "missed": 1
+    },
+    "delivery_note:total_quantity": {
+     "total": 3,
+     "correct": 2,
+     "missed": 1
+    },
+    "invoice:amount_ht": {
+     "total": 7,
+     "correct": 7
+    },
+    "invoice:amount_ttc": {
+     "total": 7,
+     "correct": 7
+    },
+    "invoice:amount_tva": {
+     "total": 7,
+     "correct": 7
+    },
+    "invoice:has_stamp": {
+     "total": 7,
+     "correct": 5,
+     "misread": 2
+    },
+    "invoice:invoice_date": {
+     "total": 7,
+     "correct": 4,
+     "missed": 3
+    },
+    "invoice:invoice_number": {
+     "total": 7,
+     "correct": 4,
+     "missed": 3
+    },
+    "invoice:po_number": {
+     "total": 7,
+     "correct": 7
+    },
+    "invoice:supplier_name": {
+     "total": 7,
+     "correct": 6,
+     "missed": 1
+    },
+    "invoice:supplier_nif": {
+     "total": 7,
+     "correct": 6,
+     "missed": 1
+    },
+    "invoice:supplier_nis": {
+     "total": 7,
+     "correct": 6,
+     "missed": 1
+    },
+    "invoice:supplier_rc": {
+     "total": 7,
+     "correct": 6,
+     "missed": 1
+    }
+   },
+   "by_layout": {
+    "known": {
+     "total": 64,
+     "correct": 61
+    },
+    "new": {
+     "total": 43,
+     "correct": 26
+    }
+   },
+   "documents": [
+    {
+     "file": "invoices_digital/d01_clean.pdf",
+     "layout": "A",
+     "new_layout": false,
+     "planted": "clean",
+     "expected": "APPROVED",
+     "status": "APPROVED",
+     "right": 11,
+     "fields": 11
+    },
+    {
+     "file": "invoices_digital/d02_math_error.pdf",
+     "layout": "B",
+     "new_layout": false,
+     "planted": "HT + TVA != TTC",
+     "expected": "NEEDS_REVIEW",
+     "status": "NEEDS_REVIEW",
+     "right": 11,
+     "fields": 11
+    },
+    {
+     "file": "invoices_digital/d03_nif_14_digits.pdf",
+     "layout": "D",
+     "new_layout": true,
+     "planted": "NIF with 14 digits, new layout",
+     "expected": "NEEDS_REVIEW",
+     "status": "NEEDS_REVIEW",
+     "right": 8,
+     "fields": 11
+    },
+    {
+     "file": "invoices_digital/d04_unknown_vendor.pdf",
+     "layout": "M",
+     "new_layout": true,
+     "planted": "supplier not in vendor list, new layout, 2 pages",
+     "expected": "NEEDS_REVIEW",
+     "status": "NEEDS_REVIEW",
+     "right": 9,
+     "fields": 11
+    },
+    {
+     "file": "invoices_scanned/s01_clean_scan.pdf",
+     "layout": "C",
+     "new_layout": false,
+     "planted": "clean, scan",
+     "expected": "APPROVED",
+     "status": "APPROVED",
+     "right": 10,
+     "fields": 11
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "layout": "D",
+     "new_layout": true,
+     "planted": "HT + TVA != TTC, new layout, photocopy",
+     "expected": "NEEDS_REVIEW",
+     "status": "NEEDS_REVIEW",
+     "right": 5,
+     "fields": 11
+    },
+    {
+     "file": "invoices_scanned/s03_no_stamp_photocopy.pdf",
+     "layout": "A",
+     "new_layout": false,
+     "planted": "no stamp, photocopy",
+     "expected": "APPROVED",
+     "status": "APPROVED",
+     "right": 11,
+     "fields": 11
+    },
+    {
+     "file": "delivery_notes/n01_clean.pdf",
+     "layout": "T1",
+     "new_layout": false,
+     "planted": "clean",
+     "expected": "APPROVED",
+     "status": "NEEDS_REVIEW",
+     "right": 9,
+     "fields": 10
+    },
+    {
+     "file": "delivery_notes/n02_no_signature.pdf",
+     "layout": "T2",
+     "new_layout": false,
+     "planted": "no signature",
+     "expected": "NEEDS_REVIEW",
+     "status": "NEEDS_REVIEW",
+     "right": 9,
+     "fields": 10
+    },
+    {
+     "file": "delivery_notes/n03_clean_new_layout.pdf",
+     "layout": "T3",
+     "new_layout": true,
+     "planted": "clean, new layout",
+     "expected": "APPROVED",
+     "status": "NEEDS_REVIEW",
+     "right": 4,
+     "fields": 10
+    }
+   ],
+   "routing": {
+    "APPROVED -> APPROVED": 3,
+    "NEEDS_REVIEW -> NEEDS_REVIEW": 5,
+    "APPROVED -> NEEDS_REVIEW": 2
+   },
+   "missed_problems": [],
+   "false_alarms": [
+    {
+     "file": "invoices_digital/d03_nif_14_digits.pdf",
+     "rule": "supplier_required",
+     "severity": "error",
+     "blocking": true,
+     "message": "Supplier name is missing",
+     "caused_by_misread": [
+      "supplier_name"
+     ]
+    },
+    {
+     "file": "invoices_digital/d03_nif_14_digits.pdf",
+     "rule": "invoice_number_required",
+     "severity": "error",
+     "blocking": true,
+     "message": "Invoice number is missing",
+     "caused_by_misread": [
+      "invoice_number"
+     ]
+    },
+    {
+     "file": "invoices_digital/d04_unknown_vendor.pdf",
+     "rule": "invoice_number_required",
+     "severity": "error",
+     "blocking": true,
+     "message": "Invoice number is missing",
+     "caused_by_misread": [
+      "invoice_number"
+     ]
+    },
+    {
+     "file": "invoices_scanned/s01_clean_scan.pdf",
+     "rule": "stamp_present",
+     "severity": "warning",
+     "blocking": false,
+     "message": "No company stamp (cachet) detected on the invoice",
+     "caused_by_misread": [
+      "has_stamp"
+     ]
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "rule": "nif_required",
+     "severity": "error",
+     "blocking": true,
+     "message": "Supplier NIF is missing",
+     "caused_by_misread": [
+      "supplier_nif"
+     ]
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "rule": "rc_required",
+     "severity": "warning",
+     "blocking": false,
+     "message": "Supplier RC number is missing",
+     "caused_by_misread": [
+      "supplier_rc"
+     ]
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "rule": "invoice_number_required",
+     "severity": "error",
+     "blocking": true,
+     "message": "Invoice number is missing",
+     "caused_by_misread": [
+      "invoice_number"
+     ]
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "rule": "stamp_present",
+     "severity": "warning",
+     "blocking": false,
+     "message": "No company stamp (cachet) detected on the invoice",
+     "caused_by_misread": [
+      "has_stamp"
+     ]
+    },
+    {
+     "file": "delivery_notes/n01_clean.pdf",
+     "rule": "dn_signed",
+     "severity": "warning",
+     "blocking": true,
+     "message": "Receiver signature not detected",
+     "caused_by_misread": [
+      "has_signature"
+     ]
+    },
+    {
+     "file": "delivery_notes/n03_clean_new_layout.pdf",
+     "rule": "dn_number_required",
+     "severity": "error",
+     "blocking": true,
+     "message": "Delivery note number is missing",
+     "caused_by_misread": [
+      "delivery_note_number"
+     ]
+    },
+    {
+     "file": "delivery_notes/n03_clean_new_layout.pdf",
+     "rule": "dn_quantity_positive",
+     "severity": "error",
+     "blocking": true,
+     "message": "Cannot verify: Total quantity missing",
+     "caused_by_misread": [
+      "total_quantity"
+     ]
+    },
+    {
+     "file": "delivery_notes/n03_clean_new_layout.pdf",
+     "rule": "dn_signed",
+     "severity": "warning",
+     "blocking": true,
+     "message": "Receiver signature not detected",
+     "caused_by_misread": [
+      "has_signature"
+     ]
+    }
+   ],
+   "misreads": [
+    {
+     "file": "invoices_digital/d03_nif_14_digits.pdf",
+     "field": "supplier_name",
+     "printed": "SPA Soummam Maintenance",
+     "read": null
+    },
+    {
+     "file": "invoices_digital/d03_nif_14_digits.pdf",
+     "field": "invoice_number",
+     "printed": "F26/7849",
+     "read": null
+    },
+    {
+     "file": "invoices_digital/d03_nif_14_digits.pdf",
+     "field": "invoice_date",
+     "printed": "2026-10-26",
+     "read": null
+    },
+    {
+     "file": "invoices_digital/d04_unknown_vendor.pdf",
+     "field": "invoice_number",
+     "printed": "2026/2723",
+     "read": null
+    },
+    {
+     "file": "invoices_digital/d04_unknown_vendor.pdf",
+     "field": "invoice_date",
+     "printed": "2026-11-24",
+     "read": null
+    },
+    {
+     "file": "invoices_scanned/s01_clean_scan.pdf",
+     "field": "has_stamp",
+     "printed": true,
+     "read": false
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "field": "supplier_nif",
+     "printed": "511566275258690",
+     "read": null
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "field": "invoice_number",
+     "printed": "FAC/5075/26",
+     "read": null
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "field": "invoice_date",
+     "printed": "2026-11-04",
+     "read": null
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "field": "supplier_nis",
+     "printed": "111616676307749",
+     "read": null
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "field": "supplier_rc",
+     "printed": "11/00-2953672B16",
+     "read": null
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "field": "has_stamp",
+     "printed": true,
+     "read": false
+    },
+    {
+     "file": "delivery_notes/n01_clean.pdf",
+     "field": "has_signature",
+     "printed": true,
+     "read": null
+    },
+    {
+     "file": "delivery_notes/n02_no_signature.pdf",
+     "field": "has_signature",
+     "printed": false,
+     "read": null
+    },
+    {
+     "file": "delivery_notes/n03_clean_new_layout.pdf",
+     "field": "delivery_note_number",
+     "printed": "BL/26/0305",
+     "read": null
+    },
+    {
+     "file": "delivery_notes/n03_clean_new_layout.pdf",
+     "field": "delivery_date",
+     "printed": "2026-11-28",
+     "read": null
+    },
+    {
+     "file": "delivery_notes/n03_clean_new_layout.pdf",
+     "field": "customer_name",
+     "printed": "SPA Atlas Industries",
+     "read": null
+    },
+    {
+     "file": "delivery_notes/n03_clean_new_layout.pdf",
+     "field": "total_quantity",
+     "printed": 46.0,
+     "read": null
+    },
+    {
+     "file": "delivery_notes/n03_clean_new_layout.pdf",
+     "field": "total_packages",
+     "printed": 6.0,
+     "read": null
+    },
+    {
+     "file": "delivery_notes/n03_clean_new_layout.pdf",
+     "field": "has_signature",
+     "printed": true,
+     "read": null
+    }
+   ]
+  },
+  "vlm": {
+   "summary": {
+    "field_accuracy": 0.9719626168224299,
+    "fields": "104/107",
+    "text_number_accuracy": 0.9893617021276596,
+    "text_number_fields": "93/94",
+    "visual_accuracy": 0.8461538461538461,
+    "visual_fields": "11/13",
+    "known_layout": "63/64 (98.4%)",
+    "new_layout": "41/43 (95.3%)",
+    "documents_all_fields_correct": "7/10",
+    "problems_caught": "6/6",
+    "problem_recall": 1.0,
+    "review_precision": 0.625,
+    "review_recall": 1.0,
+    "review_confusion": {
+     "tp": 5,
+     "fp": 3,
+     "fn": 0,
+     "tn": 2
+    },
+    "routing_correct": "7/10",
+    "blocking_false_alarms": 6,
+    "tva_at_risk_da": 456832.2,
+    "tva_caught_da": 456832.2,
+    "tva_documents": "4/4",
+    "grounded": "91/94",
+    "median_seconds": 104.1,
+    "repair_calls": 3
+   },
+   "by_queue": {
+    "invoices_digital": {
+     "total": 44,
+     "correct": 44,
+     "median_s": 115.1
+    },
+    "invoices_scanned": {
+     "total": 33,
+     "correct": 32,
+     "median_s": 111.7
+    },
+    "delivery_notes": {
+     "total": 30,
+     "correct": 28,
+     "median_s": 71.4
+    }
+   },
+   "by_field": {
+    "delivery_note:carrier_name": {
+     "total": 3,
+     "correct": 3
+    },
+    "delivery_note:customer_name": {
+     "total": 3,
+     "correct": 3
+    },
+    "delivery_note:delivery_date": {
+     "total": 3,
+     "correct": 3
+    },
+    "delivery_note:delivery_note_number": {
+     "total": 3,
+     "correct": 3
+    },
+    "delivery_note:has_signature": {
+     "total": 3,
+     "correct": 1,
+     "misread": 2
+    },
+    "delivery_note:has_stamp": {
+     "total": 3,
+     "correct": 3
+    },
+    "delivery_note:po_number": {
+     "total": 3,
+     "correct": 3
+    },
+    "delivery_note:supplier_name": {
+     "total": 3,
+     "correct": 3
+    },
+    "delivery_note:total_packages": {
+     "total": 3,
+     "correct": 3
+    },
+    "delivery_note:total_quantity": {
+     "total": 3,
+     "correct": 3
+    },
+    "invoice:amount_ht": {
+     "total": 7,
+     "correct": 7
+    },
+    "invoice:amount_ttc": {
+     "total": 7,
+     "correct": 7
+    },
+    "invoice:amount_tva": {
+     "total": 7,
+     "correct": 7
+    },
+    "invoice:has_stamp": {
+     "total": 7,
+     "correct": 7
+    },
+    "invoice:invoice_date": {
+     "total": 7,
+     "correct": 7
+    },
+    "invoice:invoice_number": {
+     "total": 7,
+     "correct": 7
+    },
+    "invoice:po_number": {
+     "total": 7,
+     "correct": 7
+    },
+    "invoice:supplier_name": {
+     "total": 7,
+     "correct": 7
+    },
+    "invoice:supplier_nif": {
+     "total": 7,
+     "correct": 6,
+     "misread": 1
+    },
+    "invoice:supplier_nis": {
+     "total": 7,
+     "correct": 7
+    },
+    "invoice:supplier_rc": {
+     "total": 7,
+     "correct": 7
+    }
+   },
+   "by_layout": {
+    "known": {
+     "total": 64,
+     "correct": 63
+    },
+    "new": {
+     "total": 43,
+     "correct": 41
+    }
+   },
+   "documents": [
+    {
+     "file": "invoices_digital/d01_clean.pdf",
+     "layout": "A",
+     "new_layout": false,
+     "planted": "clean",
+     "expected": "APPROVED",
+     "status": "APPROVED",
+     "right": 11,
+     "fields": 11
+    },
+    {
+     "file": "invoices_digital/d02_math_error.pdf",
+     "layout": "B",
+     "new_layout": false,
+     "planted": "HT + TVA != TTC",
+     "expected": "NEEDS_REVIEW",
+     "status": "NEEDS_REVIEW",
+     "right": 11,
+     "fields": 11
+    },
+    {
+     "file": "invoices_digital/d03_nif_14_digits.pdf",
+     "layout": "D",
+     "new_layout": true,
+     "planted": "NIF with 14 digits, new layout",
+     "expected": "NEEDS_REVIEW",
+     "status": "NEEDS_REVIEW",
+     "right": 11,
+     "fields": 11
+    },
+    {
+     "file": "invoices_digital/d04_unknown_vendor.pdf",
+     "layout": "M",
+     "new_layout": true,
+     "planted": "supplier not in vendor list, new layout, 2 pages",
+     "expected": "NEEDS_REVIEW",
+     "status": "NEEDS_REVIEW",
+     "right": 11,
+     "fields": 11
+    },
+    {
+     "file": "invoices_scanned/s01_clean_scan.pdf",
+     "layout": "C",
+     "new_layout": false,
+     "planted": "clean, scan",
+     "expected": "APPROVED",
+     "status": "APPROVED",
+     "right": 11,
+     "fields": 11
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "layout": "D",
+     "new_layout": true,
+     "planted": "HT + TVA != TTC, new layout, photocopy",
+     "expected": "NEEDS_REVIEW",
+     "status": "NEEDS_REVIEW",
+     "right": 10,
+     "fields": 11
+    },
+    {
+     "file": "invoices_scanned/s03_no_stamp_photocopy.pdf",
+     "layout": "A",
+     "new_layout": false,
+     "planted": "no stamp, photocopy",
+     "expected": "APPROVED",
+     "status": "NEEDS_REVIEW",
+     "right": 11,
+     "fields": 11
+    },
+    {
+     "file": "delivery_notes/n01_clean.pdf",
+     "layout": "T1",
+     "new_layout": false,
+     "planted": "clean",
+     "expected": "APPROVED",
+     "status": "NEEDS_REVIEW",
+     "right": 9,
+     "fields": 10
+    },
+    {
+     "file": "delivery_notes/n02_no_signature.pdf",
+     "layout": "T2",
+     "new_layout": false,
+     "planted": "no signature",
+     "expected": "NEEDS_REVIEW",
+     "status": "NEEDS_REVIEW",
+     "right": 10,
+     "fields": 10
+    },
+    {
+     "file": "delivery_notes/n03_clean_new_layout.pdf",
+     "layout": "T3",
+     "new_layout": true,
+     "planted": "clean, new layout",
+     "expected": "APPROVED",
+     "status": "NEEDS_REVIEW",
+     "right": 9,
+     "fields": 10
+    }
+   ],
+   "routing": {
+    "APPROVED -> APPROVED": 2,
+    "NEEDS_REVIEW -> NEEDS_REVIEW": 5,
+    "APPROVED -> NEEDS_REVIEW": 3
+   },
+   "missed_problems": [],
+   "false_alarms": [
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "rule": "confidence:supplier_nif",
+     "severity": "warning",
+     "blocking": true,
+     "message": "Low extraction confidence (50% < 85%)",
+     "caused_by_misread": [
+      "supplier_nif"
+     ]
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "rule": "confidence:supplier_nis",
+     "severity": "warning",
+     "blocking": true,
+     "message": "Low extraction confidence (50% < 85%)",
+     "caused_by_misread": []
+    },
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "rule": "confidence:supplier_rc",
+     "severity": "warning",
+     "blocking": true,
+     "message": "Low extraction confidence (50% < 85%)",
+     "caused_by_misread": []
+    },
+    {
+     "file": "invoices_scanned/s03_no_stamp_photocopy.pdf",
+     "rule": "confidence:has_stamp",
+     "severity": "warning",
+     "blocking": true,
+     "message": "Low extraction confidence (0% < 85%)",
+     "caused_by_misread": []
+    },
+    {
+     "file": "delivery_notes/n01_clean.pdf",
+     "rule": "dn_signed",
+     "severity": "warning",
+     "blocking": true,
+     "message": "Receiver signature not detected",
+     "caused_by_misread": [
+      "has_signature"
+     ]
+    },
+    {
+     "file": "delivery_notes/n03_clean_new_layout.pdf",
+     "rule": "dn_signed",
+     "severity": "warning",
+     "blocking": true,
+     "message": "Receiver signature not detected",
+     "caused_by_misread": [
+      "has_signature"
+     ]
+    }
+   ],
+   "misreads": [
+    {
+     "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+     "field": "supplier_nif",
+     "printed": "511566275258690",
+     "read": "511566275256890"
+    },
+    {
+     "file": "delivery_notes/n01_clean.pdf",
+     "field": "has_signature",
+     "printed": true,
+     "read": false
+    },
+    {
+     "file": "delivery_notes/n03_clean_new_layout.pdf",
+     "field": "has_signature",
+     "printed": true,
+     "read": false
+    }
+   ]
+  }
+ }
+}

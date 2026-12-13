@@ -1,0 +1,29 @@
+/* Conforma brand tokens */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Brand */
+  --cf-navy: #13294B;          /* primary: logo, headings, primary buttons */
+  --cf-navy-900: #0B1A30;      /* hover / pressed on navy */
+  --cf-green: #19A974;         /* "valid / approved": check mark, success */
+  --cf-green-on-dark: #2BD18A; /* green used on navy backgrounds */
+  --cf-slate: #5A6573;         /* secondary text */
+  --cf-surface: #F3F5F8;       /* app background */
+  --cf-white: #FFFFFF;         /* cards */
+  --cf-border: #DDE3EA;
+
+  /* Status (document check results) */
+  --cf-status-valid: #19A974;
+  --cf-status-warning: #E8A317;
+  --cf-status-error: #D64545;
+
+  /* Typography */
+  --cf-font-latin: "Manrope", system-ui, sans-serif;
+  --cf-font-arabic: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --cf-weight-logo: 800;
+
+  /* Shape */
+  --cf-radius-sm: 8px;
+  --cf-radius-md: 12px;
+  --cf-radius-lg: 20px;
+}

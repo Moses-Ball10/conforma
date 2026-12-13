@@ -1,0 +1,29 @@
+# secrets & local config
+.env
+frontend/.env.local
+
+# transient document storage (raw files, page PNGs, exports) — never commit
+storage/
+
+# generated demo data (re-create with scripts/generate_test_data.py)
+sample_data/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# node / next
+frontend/node_modules/
+frontend/.next/
+*.tsbuildinfo
+
+# tooling
+.playwright-mcp/
+
+# celery beat state
+backend/celerybeat-schedule*
+
+# generated test documents (regenerate with scripts/generate_eval_set.py);
+# eval_results/ is committed: it is the evidence for the AI results table
+eval_data/

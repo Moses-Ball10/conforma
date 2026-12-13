@@ -1,0 +1,2490 @@
+{
+ "reader": "hand-written text rules",
+ "records": [
+  {
+   "file": "invoices_digital/d01_clean.pdf",
+   "status": "APPROVED",
+   "values": {
+    "supplier_name": "SARL El Baraka Équipements",
+    "supplier_nif": "116506685370089",
+    "supplier_nis": "916801894488586",
+    "supplier_rc": "16/00-1042527B19",
+    "invoice_number": "FA01460",
+    "invoice_date": "2026-11-20",
+    "po_number": "PO-2026-1101",
+    "amount_ht": 2256950.0,
+    "amount_tva": 428820.5,
+    "amount_ttc": 2685770.5,
+    "has_stamp": true
+   },
+   "grounded": null,
+   "results": [
+    {
+     "rule_id": "supplier_required",
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier name must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_required",
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "NIF must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_format",
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "NIF must have exactly 15 digits",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "nis_format",
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "NIS should have 15 digits",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "rc_required",
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "RC number should be printed",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_number_required",
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Invoice number must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_not_future",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Invoice date cannot be in the future",
+     "details": {
+      "parsed_date": "2026-11-20",
+      "today": "2026-12-04"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_recent",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "Invoice should be less than a year old",
+     "details": {
+      "parsed_date": "2026-11-20",
+      "today": "2026-12-04"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "ttc_required",
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Total TTC must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "details": {
+      "values": {
+       "amount_ht": 2256950.0,
+       "amount_tva": 428820.5,
+       "amount_ttc": 2685770.5
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "tva_rate_valid",
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "details": {
+      "values": {
+       "amount_tva": 428820.5,
+       "amount_ht": 2256950.0
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "stamp_present",
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "A company stamp (cachet) should be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_required",
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "A PO reference is expected",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "vendor_active",
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "active_vendors"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_open_and_within_budget",
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "PO must be open and TTC within the approved total",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "open_pos"
+     },
+     "source": "rule"
+    }
+   ],
+   "seconds": 0.07,
+   "repair": 0
+  },
+  {
+   "file": "invoices_digital/d02_math_error.pdf",
+   "status": "NEEDS_REVIEW",
+   "values": {
+    "supplier_name": "EURL Atlas Distribution",
+    "supplier_nif": "131463507963309",
+    "supplier_nis": "731117237784673",
+    "supplier_rc": "31/00-6271957B13",
+    "invoice_number": "FAC/5953/26",
+    "invoice_date": "2026-11-23",
+    "po_number": "PO-2026-1102",
+    "amount_ht": 1025500.0,
+    "amount_tva": 194845.0,
+    "amount_ttc": 1230345.0,
+    "has_stamp": true
+   },
+   "grounded": null,
+   "results": [
+    {
+     "rule_id": "supplier_required",
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier name must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_required",
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "NIF must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_format",
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "NIF must have exactly 15 digits",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "nis_format",
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "NIS should have 15 digits",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "rc_required",
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "RC number should be printed",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_number_required",
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Invoice number must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_not_future",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Invoice date cannot be in the future",
+     "details": {
+      "parsed_date": "2026-11-23",
+      "today": "2026-12-04"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_recent",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "Invoice should be less than a year old",
+     "details": {
+      "parsed_date": "2026-11-23",
+      "today": "2026-12-04"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "ttc_required",
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Total TTC must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "HT + TVA does not equal TTC (tolerance 1.00)",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "details": {
+      "values": {
+       "amount_ht": 1025500.0,
+       "amount_tva": 194845.0,
+       "amount_ttc": 1230345.0
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "tva_rate_valid",
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "details": {
+      "values": {
+       "amount_tva": 194845.0,
+       "amount_ht": 1025500.0
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "stamp_present",
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "A company stamp (cachet) should be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_required",
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "A PO reference is expected",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "vendor_active",
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "active_vendors"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_open_and_within_budget",
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "PO must be open and TTC within the approved total",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "open_pos"
+     },
+     "source": "rule"
+    }
+   ],
+   "seconds": 0.06,
+   "repair": 0
+  },
+  {
+   "file": "invoices_digital/d03_nif_14_digits.pdf",
+   "status": "NEEDS_REVIEW",
+   "values": {
+    "supplier_name": null,
+    "supplier_nif": "41554826354700",
+    "supplier_nis": "615752738975628",
+    "supplier_rc": "15/00-6710873B11",
+    "invoice_number": null,
+    "invoice_date": null,
+    "po_number": "PO-2026-1103",
+    "amount_ht": 308710.0,
+    "amount_tva": 58654.9,
+    "amount_ttc": 367364.9,
+    "has_stamp": true
+   },
+   "grounded": null,
+   "results": [
+    {
+     "rule_id": "supplier_required",
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "Supplier name is missing",
+     "description": "Supplier name must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_required",
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "NIF must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_format",
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "Supplier NIF must be exactly 15 digits",
+     "description": "NIF must have exactly 15 digits",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "nis_format",
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "NIS should have 15 digits",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "rc_required",
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "RC number should be printed",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_number_required",
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "Invoice number is missing",
+     "description": "Invoice number must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_not_future",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": true,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "Skipped: Invoice date is empty",
+     "description": "Invoice date cannot be in the future",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_recent",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": true,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "Skipped: Invoice date is empty",
+     "description": "Invoice should be less than a year old",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "ttc_required",
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Total TTC must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "details": {
+      "values": {
+       "amount_ht": 308710.0,
+       "amount_tva": 58654.9,
+       "amount_ttc": 367364.9
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "tva_rate_valid",
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "details": {
+      "values": {
+       "amount_tva": 58654.9,
+       "amount_ht": 308710.0
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "stamp_present",
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "A company stamp (cachet) should be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_required",
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "A PO reference is expected",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "vendor_active",
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "details": {
+      "match_type": "fuzzy",
+      "score": 96.55172413793103,
+      "dataset": "active_vendors"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_open_and_within_budget",
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "PO must be open and TTC within the approved total",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "open_pos"
+     },
+     "source": "rule"
+    }
+   ],
+   "seconds": 0.06,
+   "repair": 0
+  },
+  {
+   "file": "invoices_digital/d04_unknown_vendor.pdf",
+   "status": "NEEDS_REVIEW",
+   "values": {
+    "supplier_name": "SARL Mirage Import Export",
+    "supplier_nif": "516229425677724",
+    "supplier_nis": "616280060269341",
+    "supplier_rc": "16/00-1003589B17",
+    "invoice_number": null,
+    "invoice_date": null,
+    "po_number": "PO-2026-1104",
+    "amount_ht": 691970.0,
+    "amount_tva": 131474.3,
+    "amount_ttc": 823444.3,
+    "has_stamp": true
+   },
+   "grounded": null,
+   "results": [
+    {
+     "rule_id": "supplier_required",
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier name must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_required",
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "NIF must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_format",
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "NIF must have exactly 15 digits",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "nis_format",
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "NIS should have 15 digits",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "rc_required",
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "RC number should be printed",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_number_required",
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "Invoice number is missing",
+     "description": "Invoice number must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_not_future",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": true,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "Skipped: Invoice date is empty",
+     "description": "Invoice date cannot be in the future",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_recent",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": true,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "Skipped: Invoice date is empty",
+     "description": "Invoice should be less than a year old",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "ttc_required",
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Total TTC must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "details": {
+      "values": {
+       "amount_ht": 691970.0,
+       "amount_tva": 131474.3,
+       "amount_ttc": 823444.3
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "tva_rate_valid",
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "details": {
+      "values": {
+       "amount_tva": 131474.3,
+       "amount_ht": 691970.0
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "stamp_present",
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "A company stamp (cachet) should be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_required",
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "A PO reference is expected",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "vendor_active",
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "Supplier NIF not found in active vendors",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "details": {
+      "match_type": "none",
+      "score": null,
+      "dataset": "active_vendors"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_open_and_within_budget",
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "PO must be open and TTC within the approved total",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "open_pos"
+     },
+     "source": "rule"
+    }
+   ],
+   "seconds": 0.09,
+   "repair": 0
+  },
+  {
+   "file": "invoices_scanned/s01_clean_scan.pdf",
+   "status": "APPROVED",
+   "values": {
+    "supplier_name": "SARL Numidia Informatique",
+    "supplier_nif": "825475530208220",
+    "supplier_nis": "225926774981744",
+    "supplier_rc": "25/00-1415056B23",
+    "invoice_number": "FAC-2026-5785",
+    "invoice_date": "2026-11-10",
+    "po_number": "PO-2026-1105",
+    "amount_ht": 1215000.0,
+    "amount_tva": 230850.0,
+    "amount_ttc": 1445850.0,
+    "has_stamp": false
+   },
+   "grounded": null,
+   "results": [
+    {
+     "rule_id": "supplier_required",
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier name must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_required",
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "NIF must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_format",
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "NIF must have exactly 15 digits",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "nis_format",
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "NIS should have 15 digits",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "rc_required",
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "RC number should be printed",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_number_required",
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Invoice number must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_not_future",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Invoice date cannot be in the future",
+     "details": {
+      "parsed_date": "2026-11-10",
+      "today": "2026-12-04"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_recent",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "Invoice should be less than a year old",
+     "details": {
+      "parsed_date": "2026-11-10",
+      "today": "2026-12-04"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "ttc_required",
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Total TTC must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "details": {
+      "values": {
+       "amount_ht": 1215000.0,
+       "amount_tva": 230850.0,
+       "amount_ttc": 1445850.0
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "tva_rate_valid",
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "details": {
+      "values": {
+       "amount_tva": 230850.0,
+       "amount_ht": 1215000.0
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "stamp_present",
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "No company stamp (cachet) detected on the invoice",
+     "description": "A company stamp (cachet) should be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_required",
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "A PO reference is expected",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "vendor_active",
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "active_vendors"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_open_and_within_budget",
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "PO must be open and TTC within the approved total",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "open_pos"
+     },
+     "source": "rule"
+    }
+   ],
+   "seconds": 9.18,
+   "repair": 0
+  },
+  {
+   "file": "invoices_scanned/s02_math_error_photocopy.pdf",
+   "status": "NEEDS_REVIEW",
+   "values": {
+    "supplier_name": "EURL Hoggar Fournitures",
+    "supplier_nif": null,
+    "supplier_nis": null,
+    "supplier_rc": null,
+    "invoice_number": null,
+    "invoice_date": null,
+    "po_number": "PO-2026-1106",
+    "amount_ht": 378200.0,
+    "amount_tva": 71858.0,
+    "amount_ttc": 447557.5,
+    "has_stamp": false
+   },
+   "grounded": null,
+   "results": [
+    {
+     "rule_id": "supplier_required",
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier name must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_required",
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "Supplier NIF is missing",
+     "description": "NIF must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_format",
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": true,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "Skipped: Supplier NIF is empty",
+     "description": "NIF must have exactly 15 digits",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nis_format",
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "skipped": true,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "Skipped: Supplier NIS is empty",
+     "description": "NIS should have 15 digits",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "rc_required",
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "Supplier RC number is missing",
+     "description": "RC number should be printed",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_number_required",
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "Invoice number is missing",
+     "description": "Invoice number must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_not_future",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": true,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "Skipped: Invoice date is empty",
+     "description": "Invoice date cannot be in the future",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_recent",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": true,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "Skipped: Invoice date is empty",
+     "description": "Invoice should be less than a year old",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "ttc_required",
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Total TTC must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "HT + TVA does not equal TTC (tolerance 1.00)",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "details": {
+      "values": {
+       "amount_ht": 378200.0,
+       "amount_tva": 71858.0,
+       "amount_ttc": 447557.5
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "tva_rate_valid",
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "details": {
+      "values": {
+       "amount_tva": 71858.0,
+       "amount_ht": 378200.0
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "stamp_present",
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "No company stamp (cachet) detected on the invoice",
+     "description": "A company stamp (cachet) should be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_required",
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "A PO reference is expected",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "vendor_active",
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": true,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "Skipped: Supplier NIF is empty",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_open_and_within_budget",
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "PO must be open and TTC within the approved total",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "open_pos"
+     },
+     "source": "rule"
+    }
+   ],
+   "seconds": 3.41,
+   "repair": 0
+  },
+  {
+   "file": "invoices_scanned/s03_no_stamp_photocopy.pdf",
+   "status": "APPROVED",
+   "values": {
+    "supplier_name": "SNC Benali et Fils",
+    "supplier_nif": "909726548333555",
+    "supplier_nis": "609828698924284",
+    "supplier_rc": "09/00-4766902B22",
+    "invoice_number": "FA08613",
+    "invoice_date": "2026-11-19",
+    "po_number": "PO-2026-1107",
+    "amount_ht": 772600.0,
+    "amount_tva": 146794.0,
+    "amount_ttc": 919394.0,
+    "has_stamp": false
+   },
+   "grounded": null,
+   "results": [
+    {
+     "rule_id": "supplier_required",
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier name must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_required",
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "NIF must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "nif_format",
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "NIF must have exactly 15 digits",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "nis_format",
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "NIS should have 15 digits",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "rc_required",
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "RC number should be printed",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_number_required",
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Invoice number must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_not_future",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Invoice date cannot be in the future",
+     "details": {
+      "parsed_date": "2026-11-19",
+      "today": "2026-12-04"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "invoice_date_recent",
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "Invoice should be less than a year old",
+     "details": {
+      "parsed_date": "2026-11-19",
+      "today": "2026-12-04"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "ttc_required",
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Total TTC must be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "details": {
+      "values": {
+       "amount_ht": 772600.0,
+       "amount_tva": 146794.0,
+       "amount_ttc": 919394.0
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "tva_rate_valid",
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "details": {
+      "values": {
+       "amount_tva": 146794.0,
+       "amount_ht": 772600.0
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "stamp_present",
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": false,
+     "message": "No company stamp (cachet) detected on the invoice",
+     "description": "A company stamp (cachet) should be present",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_required",
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "A PO reference is expected",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "vendor_active",
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "active_vendors"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "po_open_and_within_budget",
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "PO must be open and TTC within the approved total",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "open_pos"
+     },
+     "source": "rule"
+    }
+   ],
+   "seconds": 3.32,
+   "repair": 0
+  },
+  {
+   "file": "delivery_notes/n01_clean.pdf",
+   "status": "NEEDS_REVIEW",
+   "values": {
+    "delivery_note_number": "BL-2026-0300",
+    "supplier_name": "SARL Tassili Emballages",
+    "delivery_date": "2026-11-19",
+    "po_number": "PO-2026-1108",
+    "customer_name": "SPA Atlas Industries",
+    "total_quantity": 33.0,
+    "total_packages": 11.0,
+    "carrier_name": "Hodna Fret",
+    "has_signature": null,
+    "has_stamp": true
+   },
+   "grounded": null,
+   "results": [
+    {
+     "rule_id": "dn_number_required",
+     "type": "required",
+     "field": "delivery_note_number",
+     "fields": [
+      "delivery_note_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Delivery note number is missing",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_supplier_required",
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier is missing",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_date_not_future",
+     "type": "date_window",
+     "field": "delivery_date",
+     "fields": [
+      "delivery_date"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Delivery date is missing or in the future",
+     "details": {
+      "parsed_date": "2026-11-19",
+      "today": "2026-12-04"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_quantity_positive",
+     "type": "formula",
+     "field": "total_quantity",
+     "fields": [
+      "total_quantity"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Total quantity must be greater than zero",
+     "details": {
+      "values": {
+       "total_quantity": 33.0
+      },
+      "expression": "total_quantity > 0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_po_required",
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "PO number is missing",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_po_known",
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "PO not found in open POs",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "open_pos"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_signed",
+     "type": "equals",
+     "field": "has_signature",
+     "fields": [
+      "has_signature"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "Receiver signature not detected",
+     "description": "Receiver signature not detected",
+     "details": {},
+     "source": "rule"
+    }
+   ],
+   "seconds": 0.07,
+   "repair": 0
+  },
+  {
+   "file": "delivery_notes/n02_no_signature.pdf",
+   "status": "NEEDS_REVIEW",
+   "values": {
+    "delivery_note_number": "BL-2026-0302",
+    "supplier_name": "SPA Mitidja Agro-Industrie",
+    "delivery_date": "2026-11-28",
+    "po_number": "PO-2026-1109",
+    "customer_name": "SPA Atlas Industries",
+    "total_quantity": 32.0,
+    "total_packages": 11.0,
+    "carrier_name": "Hodna Fret",
+    "has_signature": null,
+    "has_stamp": true
+   },
+   "grounded": null,
+   "results": [
+    {
+     "rule_id": "dn_number_required",
+     "type": "required",
+     "field": "delivery_note_number",
+     "fields": [
+      "delivery_note_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Delivery note number is missing",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_supplier_required",
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier is missing",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_date_not_future",
+     "type": "date_window",
+     "field": "delivery_date",
+     "fields": [
+      "delivery_date"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Delivery date is missing or in the future",
+     "details": {
+      "parsed_date": "2026-11-28",
+      "today": "2026-12-04"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_quantity_positive",
+     "type": "formula",
+     "field": "total_quantity",
+     "fields": [
+      "total_quantity"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Total quantity must be greater than zero",
+     "details": {
+      "values": {
+       "total_quantity": 32.0
+      },
+      "expression": "total_quantity > 0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_po_required",
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "PO number is missing",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_po_known",
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "PO not found in open POs",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "open_pos"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_signed",
+     "type": "equals",
+     "field": "has_signature",
+     "fields": [
+      "has_signature"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "Receiver signature not detected",
+     "description": "Receiver signature not detected",
+     "details": {},
+     "source": "rule"
+    }
+   ],
+   "seconds": 0.06,
+   "repair": 0
+  },
+  {
+   "file": "delivery_notes/n03_clean_new_layout.pdf",
+   "status": "NEEDS_REVIEW",
+   "values": {
+    "delivery_note_number": null,
+    "supplier_name": "EURL Cirta Bureautique",
+    "delivery_date": null,
+    "po_number": "PO-2026-1110",
+    "customer_name": null,
+    "total_quantity": null,
+    "total_packages": null,
+    "carrier_name": "Hodna Fret",
+    "has_signature": null,
+    "has_stamp": true
+   },
+   "grounded": null,
+   "results": [
+    {
+     "rule_id": "dn_number_required",
+     "type": "required",
+     "field": "delivery_note_number",
+     "fields": [
+      "delivery_note_number"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "Delivery note number is missing",
+     "description": "Delivery note number is missing",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_supplier_required",
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "",
+     "description": "Supplier is missing",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_date_not_future",
+     "type": "date_window",
+     "field": "delivery_date",
+     "fields": [
+      "delivery_date"
+     ],
+     "passed": true,
+     "skipped": true,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "Skipped: Delivery date is empty",
+     "description": "Delivery date is missing or in the future",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_quantity_positive",
+     "type": "formula",
+     "field": "total_quantity",
+     "fields": [
+      "total_quantity"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "error",
+     "automation_blocker": true,
+     "message": "Cannot verify: Total quantity missing",
+     "description": "Total quantity must be greater than zero",
+     "details": {
+      "values": {
+       "total_quantity": null
+      },
+      "expression": "total_quantity > 0"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_po_required",
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "PO number is missing",
+     "details": {},
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_po_known",
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "",
+     "description": "PO not found in open POs",
+     "details": {
+      "match_type": "exact",
+      "score": 100.0,
+      "dataset": "open_pos"
+     },
+     "source": "rule"
+    },
+    {
+     "rule_id": "dn_signed",
+     "type": "equals",
+     "field": "has_signature",
+     "fields": [
+      "has_signature"
+     ],
+     "passed": false,
+     "skipped": false,
+     "severity": "warning",
+     "automation_blocker": true,
+     "message": "Receiver signature not detected",
+     "description": "Receiver signature not detected",
+     "details": {},
+     "source": "rule"
+    }
+   ],
+   "seconds": 0.06,
+   "repair": 0
+  }
+ ]
+}

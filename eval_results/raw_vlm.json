@@ -1,0 +1,4881 @@
+{
+ "model": "qwen3-vl-2b-nothink",
+ "ollama": "0.17.4",
+ "wall_clock_s": 1081,
+ "queues": {
+  "invoices_digital": "714f64bc-f5f5-4e9d-8440-fd7bb290b840",
+  "invoices_scanned": "57055e46-9c4e-4183-b054-be28c6522de0",
+  "delivery_notes": "0b8075de-3b75-4578-a319-d1c4e989aad9"
+ },
+ "runs": {
+  "invoices_digital/d01_clean.pdf": {
+   "status": "APPROVED",
+   "processing_ms": 101459,
+   "retry_count": 0,
+   "extracted_json": {
+    "amount_ht": {
+     "bbox": [
+      0.77869,
+      0.43504,
+      0.87676,
+      0.45136
+     ],
+     "page": 1,
+     "value": 2256950.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "2 256 950,00",
+     "evidence_quote": "Total HT : 2 256 950,00 DA",
+     "original_value": 2256950.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "has_stamp": {
+     "bbox": null,
+     "page": 1,
+     "value": true,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": null,
+     "evidence_quote": "CACHET La Direction",
+     "original_value": true,
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "po_number": {
+     "bbox": [
+      0.8041,
+      0.12528,
+      0.91429,
+      0.1416
+     ],
+     "page": 1,
+     "value": "PO-2026-1101",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "PO-2026-1101",
+     "evidence_quote": "Bon de commande : PO-2026-1101",
+     "original_value": "PO-2026-1101",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "amount_ttc": {
+     "bbox": [
+      0.76506,
+      0.48097,
+      0.87294,
+      0.49896
+     ],
+     "page": 1,
+     "value": 2685770.5,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "2 685 770,50",
+     "evidence_quote": "Total TTC : 2 685 770,50 DA",
+     "original_value": 2685770.5,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "amount_tva": {
+     "bbox": [
+      0.7927,
+      0.45861,
+      0.87676,
+      0.47493
+     ],
+     "page": 1,
+     "value": 428820.5,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "428 820,50",
+     "evidence_quote": "TVA 19 % : 428 820,50 DA",
+     "original_value": 428820.5,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_rc": {
+     "bbox": [
+      0.11824,
+      0.12719,
+      0.2397,
+      0.14107
+     ],
+     "page": 1,
+     "value": "16/00-1042527B19",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "16/00-1042527B19",
+     "evidence_quote": "RC : 16/00-1042527B19",
+     "original_value": "16/00-1042527B19",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "invoice_date": {
+     "bbox": [
+      0.83022,
+      0.10844,
+      0.91429,
+      0.12476
+     ],
+     "page": 1,
+     "value": "2026-11-20",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "20/11/2026",
+     "evidence_quote": "Date : 20/11/2026",
+     "original_value": "2026-11-20",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_nif": {
+     "bbox": [
+      0.29446,
+      0.12719,
+      0.41355,
+      0.14107
+     ],
+     "page": 1,
+     "value": "116506685370089",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "116506685370089",
+     "evidence_quote": "NIF : 116506685370089",
+     "original_value": "116506685370089",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_nis": {
+     "bbox": [
+      0.12143,
+      0.14235,
+      0.24051,
+      0.15622
+     ],
+     "page": 1,
+     "value": "916801894488586",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "916801894488586",
+     "evidence_quote": "NIS : 916801894488586",
+     "original_value": "916801894488586",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_name": {
+     "bbox": [
+      0.08571,
+      0.06174,
+      0.44139,
+      0.08628
+     ],
+     "page": 1,
+     "value": "SARL El Baraka Équipements",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "SARL El Baraka Équipements",
+     "evidence_quote": "SARL El Baraka Équipements",
+     "original_value": "SARL El Baraka Équipements",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "invoice_number": {
+     "bbox": [
+      0.84612,
+      0.09161,
+      0.91429,
+      0.10793
+     ],
+     "page": 1,
+     "value": "FA01460",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "FA01460",
+     "evidence_quote": "N° Facture : FA01460",
+     "original_value": "FA01460",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    }
+   },
+   "rule_results_json": [
+    {
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "supplier_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Supplier name must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "nif_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "",
+     "rule_id": "nif_format",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must have exactly 15 digits",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "",
+     "rule_id": "nis_format",
+     "skipped": false,
+     "severity": "warning",
+     "description": "NIS should have 15 digits",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "rc_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "RC number should be printed",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "invoice_number_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice number must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-20"
+     },
+     "message": "",
+     "rule_id": "invoice_date_not_future",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice date cannot be in the future",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-20"
+     },
+     "message": "",
+     "rule_id": "invoice_date_recent",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Invoice should be less than a year old",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "ttc_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Total TTC must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 2256950.0,
+       "amount_ttc": 2685770.5,
+       "amount_tva": 428820.5
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "message": "",
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "skipped": false,
+     "severity": "error",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 2256950.0,
+       "amount_tva": 428820.5
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "message": "",
+     "rule_id": "tva_rate_valid",
+     "skipped": false,
+     "severity": "warning",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "automation_blocker": false
+    },
+    {
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "stamp_present",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A company stamp (cachet) should be present",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "po_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A PO reference is expected",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "active_vendors",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "vendor_active",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "open_pos",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "skipped": false,
+     "severity": "error",
+     "description": "PO must be open and TTC within the approved total",
+     "automation_blocker": true
+    }
+   ],
+   "lookup_matches_json": {
+    "vendor_active": {
+     "row": {
+      "nif": "116506685370089",
+      "ville": "Rouiba, Alger",
+      "statut": "active",
+      "raison_sociale": "SARL El Baraka Équipements",
+      "plafond_annuel_da": 13908740.79
+     },
+     "field": "supplier_nif",
+     "query": "116506685370089",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "message": "",
+     "rule_id": "vendor_active",
+     "candidates": [
+      {
+       "key": "116506685370089",
+       "row": {
+        "nif": "116506685370089",
+        "ville": "Rouiba, Alger",
+        "statut": "active",
+        "raison_sociale": "SARL El Baraka Équipements",
+        "plafond_annuel_da": 13908740.79
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "ccd2575c-fdcc-4118-ae2e-693816cdde46",
+     "latency_ms": 5.21,
+     "match_type": "exact",
+     "normalized": "116506685370089",
+     "matched_key": "116506685370089",
+     "dataset_name": "active_vendors",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.099110+00:00"
+    },
+    "po_open_and_within_budget": {
+     "row": {
+      "status": "open",
+      "po_number": "PO-2026-1101",
+      "vendor_nif": "116506685370089",
+      "approved_total_da": 3089637.0
+     },
+     "field": "po_number",
+     "query": "PO-2026-1101",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "compare": {
+      "left": 2685770.5,
+      "field": "amount_ttc",
+      "right": 3089637.0,
+      "column": "approved_total_da",
+      "operator": "<=",
+      "tolerance": 1.0
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "candidates": [
+      {
+       "key": "PO-2026-1101",
+       "row": {
+        "status": "open",
+        "po_number": "PO-2026-1101",
+        "vendor_nif": "116506685370089",
+        "approved_total_da": 3089637.0
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "6c81bd06-0e5b-43ea-98a2-5c346445ed5a",
+     "latency_ms": 3.27,
+     "match_type": "exact",
+     "normalized": "po20261101",
+     "matched_key": "PO-2026-1101",
+     "dataset_name": "open_pos",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.196739+00:00"
+    }
+   }
+  },
+  "invoices_digital/d02_math_error.pdf": {
+   "status": "NEEDS_REVIEW",
+   "processing_ms": 127182,
+   "retry_count": 1,
+   "extracted_json": {
+    "amount_ht": {
+     "bbox": [
+      0.81145,
+      0.44178,
+      0.90952,
+      0.4581
+     ],
+     "page": 1,
+     "value": 1025500.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "1.025.500,00",
+     "evidence_quote": "Montant HT 1.025.500,00",
+     "original_value": 1025500.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "has_stamp": {
+     "bbox": null,
+     "page": 1,
+     "value": true,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": null,
+     "evidence_quote": "CACHET La Direction",
+     "original_value": true,
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "po_number": {
+     "bbox": [
+      0.72925,
+      0.26396,
+      0.83392,
+      0.27947
+     ],
+     "page": 1,
+     "value": "PO-2026-1102",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "PO-2026-1102",
+     "evidence_quote": "BC N° : PO-2026-1102",
+     "original_value": "PO-2026-1102",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "amount_ttc": {
+     "bbox": [
+      0.81145,
+      0.48897,
+      0.90952,
+      0.50533
+     ],
+     "page": 1,
+     "value": 1230345.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "1.230.345,00",
+     "evidence_quote": "Net à payer 1.230.345,00",
+     "original_value": 1230345.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "amount_tva": {
+     "bbox": [
+      0.82546,
+      0.46535,
+      0.90952,
+      0.48167
+     ],
+     "page": 1,
+     "value": 194845.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "194.845,00",
+     "evidence_quote": "T.V.A (19 %) 194.845,00",
+     "original_value": 194845.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_rc": {
+     "bbox": [
+      0.12697,
+      0.20194,
+      0.24843,
+      0.21581
+     ],
+     "page": 1,
+     "value": "31/00-6271957B13",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "31/00-6271957B13",
+     "evidence_quote": "R.C : 31/00-6271957B13",
+     "original_value": "31/00-6271957B13",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "invoice_date": {
+     "bbox": [
+      0.40952,
+      0.26396,
+      0.58961,
+      0.27947
+     ],
+     "page": 1,
+     "value": "2026-11-23",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "Date : 23 novembre 2026",
+     "evidence_quote": "Date : 23 novembre 2026",
+     "original_value": "2026-11-23",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_nif": {
+     "bbox": [
+      0.13333,
+      0.17298,
+      0.25242,
+      0.18686
+     ],
+     "page": 1,
+     "value": "131463507963309",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "131463507963309",
+     "evidence_quote": "N.I.F : 131463507963309",
+     "original_value": "131463507963309",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_nis": {
+     "bbox": [
+      0.13413,
+      0.18746,
+      0.25322,
+      0.20134
+     ],
+     "page": 1,
+     "value": "731117237784673",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "731117237784673",
+     "evidence_quote": "N.I.S : 731117237784673",
+     "original_value": "731117237784673",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_name": {
+     "bbox": [
+      0.09048,
+      0.1247,
+      0.2904,
+      0.14188
+     ],
+     "page": 1,
+     "value": "EURL Atlas Distribution",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "EURL Atlas Distribution",
+     "evidence_quote": "EURL Atlas Distribution",
+     "original_value": "EURL Atlas Distribution",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "invoice_number": {
+     "bbox": [
+      0.18023,
+      0.26396,
+      0.27426,
+      0.27947
+     ],
+     "page": 1,
+     "value": "FAC/5953/26",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "FAC/5953/26",
+     "evidence_quote": "Facture N° : FAC/5953/26",
+     "original_value": "FAC/5953/26",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    }
+   },
+   "rule_results_json": [
+    {
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "supplier_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Supplier name must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "nif_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "",
+     "rule_id": "nif_format",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must have exactly 15 digits",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "",
+     "rule_id": "nis_format",
+     "skipped": false,
+     "severity": "warning",
+     "description": "NIS should have 15 digits",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "rc_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "RC number should be printed",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "invoice_number_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice number must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-23"
+     },
+     "message": "",
+     "rule_id": "invoice_date_not_future",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice date cannot be in the future",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-23"
+     },
+     "message": "",
+     "rule_id": "invoice_date_recent",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Invoice should be less than a year old",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "ttc_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Total TTC must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": false,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 1025500.0,
+       "amount_ttc": 1230345.0,
+       "amount_tva": 194845.0
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "message": "HT + TVA does not equal TTC (tolerance 1.00)",
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "skipped": false,
+     "severity": "error",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 1025500.0,
+       "amount_tva": 194845.0
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "message": "",
+     "rule_id": "tva_rate_valid",
+     "skipped": false,
+     "severity": "warning",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "automation_blocker": false
+    },
+    {
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "stamp_present",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A company stamp (cachet) should be present",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "po_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A PO reference is expected",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "active_vendors",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "vendor_active",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "open_pos",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "skipped": false,
+     "severity": "error",
+     "description": "PO must be open and TTC within the approved total",
+     "automation_blocker": true
+    }
+   ],
+   "lookup_matches_json": {
+    "vendor_active": {
+     "row": {
+      "nif": "131463507963309",
+      "ville": "Oran",
+      "statut": "active",
+      "raison_sociale": "EURL Atlas Distribution",
+      "plafond_annuel_da": 25382518.48
+     },
+     "field": "supplier_nif",
+     "query": "131463507963309",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "message": "",
+     "rule_id": "vendor_active",
+     "candidates": [
+      {
+       "key": "131463507963309",
+       "row": {
+        "nif": "131463507963309",
+        "ville": "Oran",
+        "statut": "active",
+        "raison_sociale": "EURL Atlas Distribution",
+        "plafond_annuel_da": 25382518.48
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "ccd2575c-fdcc-4118-ae2e-693816cdde46",
+     "latency_ms": 2.01,
+     "match_type": "exact",
+     "normalized": "131463507963309",
+     "matched_key": "131463507963309",
+     "dataset_name": "active_vendors",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.099110+00:00"
+    },
+    "po_open_and_within_budget": {
+     "row": {
+      "status": "open",
+      "po_number": "PO-2026-1102",
+      "vendor_nif": "131463507963309",
+      "approved_total_da": 1415897.0
+     },
+     "field": "po_number",
+     "query": "PO-2026-1102",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "compare": {
+      "left": 1230345.0,
+      "field": "amount_ttc",
+      "right": 1415897.0,
+      "column": "approved_total_da",
+      "operator": "<=",
+      "tolerance": 1.0
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "candidates": [
+      {
+       "key": "PO-2026-1102",
+       "row": {
+        "status": "open",
+        "po_number": "PO-2026-1102",
+        "vendor_nif": "131463507963309",
+        "approved_total_da": 1415897.0
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "6c81bd06-0e5b-43ea-98a2-5c346445ed5a",
+     "latency_ms": 1.58,
+     "match_type": "exact",
+     "normalized": "po20261102",
+     "matched_key": "PO-2026-1102",
+     "dataset_name": "open_pos",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.196739+00:00"
+    }
+   }
+  },
+  "invoices_digital/d03_nif_14_digits.pdf": {
+   "status": "NEEDS_REVIEW",
+   "processing_ms": 106782,
+   "retry_count": 1,
+   "extracted_json": {
+    "amount_ht": {
+     "bbox": [
+      0.83443,
+      0.36666,
+      0.91429,
+      0.38216
+     ],
+     "page": 1,
+     "value": 308710.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "308,710.00",
+     "evidence_quote": "308,710.00",
+     "original_value": 308710.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "has_stamp": {
+     "bbox": null,
+     "page": 1,
+     "value": true,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": null,
+     "evidence_quote": "CACHET",
+     "original_value": true,
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "po_number": {
+     "bbox": [
+      0.66905,
+      0.15291,
+      0.77372,
+      0.16845
+     ],
+     "page": 1,
+     "value": "PO-2026-1103",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "PO-2026-1103",
+     "evidence_quote": "PO-2026-1103",
+     "original_value": "PO-2026-1103",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "amount_ttc": {
+     "bbox": [
+      0.82182,
+      0.40858,
+      0.91429,
+      0.42657
+     ],
+     "page": 1,
+     "value": 367364.9,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "367,364.90",
+     "evidence_quote": "367,364.90",
+     "original_value": 367364.9,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "amount_tva": {
+     "bbox": [
+      0.8433,
+      0.38854,
+      0.91429,
+      0.40405
+     ],
+     "page": 1,
+     "value": 58654.9,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "58,654.90",
+     "evidence_quote": "58,654.90",
+     "original_value": 58654.9,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_rc": {
+     "bbox": [
+      0.32126,
+      0.93318,
+      0.42843,
+      0.94542
+     ],
+     "page": 1,
+     "value": "15/00-6710873B11",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "15/00-6710873B11",
+     "evidence_quote": "RC 15/00-6710873B11",
+     "original_value": "15/00-6710873B11",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "invoice_date": {
+     "bbox": [
+      0.40238,
+      0.15291,
+      0.484,
+      0.16845
+     ],
+     "page": 1,
+     "value": "2026-10-26",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "2026-10-26",
+     "evidence_quote": "2026-10-26",
+     "original_value": "2026-10-26",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_nif": {
+     "bbox": [
+      0.46274,
+      0.93318,
+      0.56081,
+      0.94542
+     ],
+     "page": 1,
+     "value": "41554826354700",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "41554826354700",
+     "evidence_quote": "NIF 41554826354700",
+     "original_value": "41554826354700",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_nis": {
+     "bbox": [
+      0.59583,
+      0.93318,
+      0.7009,
+      0.94542
+     ],
+     "page": 1,
+     "value": "615752738975628",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "615752738975628",
+     "evidence_quote": "NIS 615752738975628",
+     "original_value": "615752738975628",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_name": {
+     "bbox": [
+      0.53025,
+      0.05247,
+      0.92381,
+      0.08027
+     ],
+     "page": 1,
+     "value": "SPA Soummam Maintenance",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "SPA Soummam Maintenance",
+     "evidence_quote": "SPA Soummam Maintenance",
+     "original_value": "SPA Soummam Maintenance",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "invoice_number": {
+     "bbox": [
+      0.13571,
+      0.15291,
+      0.20314,
+      0.16845
+     ],
+     "page": 1,
+     "value": "F26/7849",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "F26/7849",
+     "evidence_quote": "F26/7849",
+     "original_value": "F26/7849",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    }
+   },
+   "rule_results_json": [
+    {
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "supplier_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Supplier name must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "nif_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": false,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "Supplier NIF must be exactly 15 digits",
+     "rule_id": "nif_format",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must have exactly 15 digits",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "",
+     "rule_id": "nis_format",
+     "skipped": false,
+     "severity": "warning",
+     "description": "NIS should have 15 digits",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "rc_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "RC number should be printed",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "invoice_number_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice number must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-10-26"
+     },
+     "message": "",
+     "rule_id": "invoice_date_not_future",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice date cannot be in the future",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-10-26"
+     },
+     "message": "",
+     "rule_id": "invoice_date_recent",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Invoice should be less than a year old",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "ttc_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Total TTC must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 308710.0,
+       "amount_ttc": 367364.9,
+       "amount_tva": 58654.9
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "message": "",
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "skipped": false,
+     "severity": "error",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 308710.0,
+       "amount_tva": 58654.9
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "message": "",
+     "rule_id": "tva_rate_valid",
+     "skipped": false,
+     "severity": "warning",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "automation_blocker": false
+    },
+    {
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "stamp_present",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A company stamp (cachet) should be present",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "po_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A PO reference is expected",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 96.6,
+      "dataset": "active_vendors",
+      "match_type": "fuzzy"
+     },
+     "message": "",
+     "rule_id": "vendor_active",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "open_pos",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "skipped": false,
+     "severity": "error",
+     "description": "PO must be open and TTC within the approved total",
+     "automation_blocker": true
+    }
+   ],
+   "lookup_matches_json": {
+    "vendor_active": {
+     "row": {
+      "nif": "415548286354700",
+      "ville": "Tizi Ouzou",
+      "statut": "active",
+      "raison_sociale": "SPA Soummam Maintenance",
+      "plafond_annuel_da": 39232154.55
+     },
+     "field": "supplier_nif",
+     "query": "41554826354700",
+     "score": 96.6,
+     "stale": false,
+     "passed": true,
+     "message": "",
+     "rule_id": "vendor_active",
+     "candidates": [
+      {
+       "key": "415548286354700",
+       "row": {
+        "nif": "415548286354700",
+        "ville": "Tizi Ouzou",
+        "statut": "active",
+        "raison_sociale": "SPA Soummam Maintenance",
+        "plafond_annuel_da": 39232154.55
+       },
+       "score": 96.6
+      }
+     ],
+     "dataset_id": "ccd2575c-fdcc-4118-ae2e-693816cdde46",
+     "latency_ms": 5.95,
+     "match_type": "fuzzy",
+     "normalized": "41554826354700",
+     "matched_key": "415548286354700",
+     "dataset_name": "active_vendors",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.099110+00:00"
+    },
+    "po_open_and_within_budget": {
+     "row": {
+      "status": "open",
+      "po_number": "PO-2026-1103",
+      "vendor_nif": "415548286354700",
+      "approved_total_da": 423470.0
+     },
+     "field": "po_number",
+     "query": "PO-2026-1103",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "compare": {
+      "left": 367364.9,
+      "field": "amount_ttc",
+      "right": 423470.0,
+      "column": "approved_total_da",
+      "operator": "<=",
+      "tolerance": 1.0
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "candidates": [
+      {
+       "key": "PO-2026-1103",
+       "row": {
+        "status": "open",
+        "po_number": "PO-2026-1103",
+        "vendor_nif": "415548286354700",
+        "approved_total_da": 423470.0
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "6c81bd06-0e5b-43ea-98a2-5c346445ed5a",
+     "latency_ms": 1.67,
+     "match_type": "exact",
+     "normalized": "po20261103",
+     "matched_key": "PO-2026-1103",
+     "dataset_name": "open_pos",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.196739+00:00"
+    }
+   }
+  },
+  "invoices_digital/d04_unknown_vendor.pdf": {
+   "status": "NEEDS_REVIEW",
+   "processing_ms": 123382,
+   "retry_count": 0,
+   "extracted_json": {
+    "amount_ht": {
+     "bbox": [
+      0.7927,
+      0.20945,
+      0.87676,
+      0.22577
+     ],
+     "page": 2,
+     "value": 691970.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "691 970,00",
+     "evidence_quote": "691 970,00 DA",
+     "original_value": 691970.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "has_stamp": {
+     "bbox": null,
+     "page": 1,
+     "value": true,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": null,
+     "evidence_quote": "CACHET",
+     "original_value": true,
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "po_number": {
+     "bbox": [
+      0.8041,
+      0.12528,
+      0.91429,
+      0.1416
+     ],
+     "page": 1,
+     "value": "PO-2026-1104",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "PO-2026-1104",
+     "evidence_quote": "PO-2026-1104",
+     "original_value": "PO-2026-1104",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "amount_ttc": {
+     "bbox": [
+      0.78047,
+      0.25538,
+      0.87294,
+      0.27337
+     ],
+     "page": 2,
+     "value": 823444.3,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "823 444,30",
+     "evidence_quote": "823 444,30 DA",
+     "original_value": 823444.3,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "amount_tva": {
+     "bbox": [
+      0.7927,
+      0.23302,
+      0.87676,
+      0.24934
+     ],
+     "page": 2,
+     "value": 131474.3,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "131 474,30",
+     "evidence_quote": "131 474,30 DA",
+     "original_value": 131474.3,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_rc": {
+     "bbox": [
+      0.45086,
+      0.11036,
+      0.57232,
+      0.12423
+     ],
+     "page": 1,
+     "value": "16/00-1003589B17",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "16/00-1003589B17",
+     "evidence_quote": "RC : 16/00-1003589B17",
+     "original_value": "16/00-1003589B17",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "invoice_date": {
+     "bbox": [
+      0.83022,
+      0.10844,
+      0.91429,
+      0.12476
+     ],
+     "page": 1,
+     "value": "2026-11-24",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "24/11/2026",
+     "evidence_quote": "du 24/11/2026",
+     "original_value": "2026-11-24",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_nif": {
+     "bbox": [
+      0.12063,
+      0.11036,
+      0.23971,
+      0.12423
+     ],
+     "page": 1,
+     "value": "516229425677724",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "516229425677724",
+     "evidence_quote": "NIF : 516229425677724",
+     "original_value": "516229425677724",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_nis": {
+     "bbox": [
+      0.28734,
+      0.11036,
+      0.40642,
+      0.12423
+     ],
+     "page": 1,
+     "value": "616280060269341",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "616280060269341",
+     "evidence_quote": "NIS : 616280060269341",
+     "original_value": "616280060269341",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_name": {
+     "bbox": [
+      0.08571,
+      0.06174,
+      0.41473,
+      0.08628
+     ],
+     "page": 1,
+     "value": "SARL Mirage Import Export",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "SARL Mirage Import Export",
+     "evidence_quote": "SARL Mirage Import Export",
+     "original_value": "SARL Mirage Import Export",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "invoice_number": {
+     "bbox": [
+      0.83489,
+      0.09161,
+      0.91429,
+      0.10793
+     ],
+     "page": 1,
+     "value": "2026/2723",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "2026/2723",
+     "evidence_quote": "N° 2026/2723",
+     "original_value": "2026/2723",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    }
+   },
+   "rule_results_json": [
+    {
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "supplier_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Supplier name must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "nif_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "",
+     "rule_id": "nif_format",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must have exactly 15 digits",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "",
+     "rule_id": "nis_format",
+     "skipped": false,
+     "severity": "warning",
+     "description": "NIS should have 15 digits",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "rc_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "RC number should be printed",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "invoice_number_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice number must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-24"
+     },
+     "message": "",
+     "rule_id": "invoice_date_not_future",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice date cannot be in the future",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-24"
+     },
+     "message": "",
+     "rule_id": "invoice_date_recent",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Invoice should be less than a year old",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "ttc_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Total TTC must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 691970.0,
+       "amount_ttc": 823444.3,
+       "amount_tva": 131474.3
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "message": "",
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "skipped": false,
+     "severity": "error",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 691970.0,
+       "amount_tva": 131474.3
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "message": "",
+     "rule_id": "tva_rate_valid",
+     "skipped": false,
+     "severity": "warning",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "automation_blocker": false
+    },
+    {
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "stamp_present",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A company stamp (cachet) should be present",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "po_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A PO reference is expected",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": false,
+     "source": "rule",
+     "details": {
+      "score": null,
+      "dataset": "active_vendors",
+      "match_type": "none"
+     },
+     "message": "Supplier NIF not found in active vendors",
+     "rule_id": "vendor_active",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "open_pos",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "skipped": false,
+     "severity": "error",
+     "description": "PO must be open and TTC within the approved total",
+     "automation_blocker": true
+    }
+   ],
+   "lookup_matches_json": {
+    "vendor_active": {
+     "row": null,
+     "field": "supplier_nif",
+     "query": "516229425677724",
+     "score": null,
+     "stale": false,
+     "passed": false,
+     "message": "Supplier NIF not found in active vendors",
+     "rule_id": "vendor_active",
+     "candidates": [],
+     "dataset_id": "ccd2575c-fdcc-4118-ae2e-693816cdde46",
+     "latency_ms": 3.12,
+     "match_type": "none",
+     "normalized": "516229425677724",
+     "matched_key": null,
+     "dataset_name": "active_vendors",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.099110+00:00"
+    },
+    "po_open_and_within_budget": {
+     "row": {
+      "status": "open",
+      "po_number": "PO-2026-1104",
+      "vendor_nif": "516229425677724",
+      "approved_total_da": 947961.0
+     },
+     "field": "po_number",
+     "query": "PO-2026-1104",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "compare": {
+      "left": 823444.3,
+      "field": "amount_ttc",
+      "right": 947961.0,
+      "column": "approved_total_da",
+      "operator": "<=",
+      "tolerance": 1.0
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "candidates": [
+      {
+       "key": "PO-2026-1104",
+       "row": {
+        "status": "open",
+        "po_number": "PO-2026-1104",
+        "vendor_nif": "516229425677724",
+        "approved_total_da": 947961.0
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "6c81bd06-0e5b-43ea-98a2-5c346445ed5a",
+     "latency_ms": 0.9,
+     "match_type": "exact",
+     "normalized": "po20261104",
+     "matched_key": "PO-2026-1104",
+     "dataset_name": "open_pos",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.196739+00:00"
+    }
+   }
+  },
+  "invoices_scanned/s01_clean_scan.pdf": {
+   "status": "APPROVED",
+   "processing_ms": 193407,
+   "retry_count": 0,
+   "extracted_json": {
+    "amount_ht": {
+     "bbox": [
+      0.80506,
+      0.4063,
+      0.90627,
+      0.41991
+     ],
+     "page": 1,
+     "value": 1215000.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "1,215,000.00",
+     "evidence_quote": "1,215,000.00",
+     "original_value": 1215000.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "has_stamp": {
+     "bbox": null,
+     "page": 1,
+     "value": true,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": null,
+     "evidence_quote": "CACHET",
+     "original_value": true,
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "po_number": {
+     "bbox": [
+      0.15349,
+      0.1603,
+      0.20242,
+      0.17391
+     ],
+     "page": 1,
+     "value": "PO-2026-1105",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "PO-2026-1105",
+     "evidence_quote": "PO-2026-1105",
+     "original_value": "PO-2026-1105",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "amount_ttc": {
+     "bbox": [
+      0.79423,
+      0.44814,
+      0.90769,
+      0.46478
+     ],
+     "page": 1,
+     "value": 1445850.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "1,445,850.00",
+     "evidence_quote": "1,445,850.00",
+     "original_value": 1445850.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "amount_tva": {
+     "bbox": [
+      0.81921,
+      0.42697,
+      0.90698,
+      0.44209
+     ],
+     "page": 1,
+     "value": 230850.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "230,850.00",
+     "evidence_quote": "230,850.00",
+     "original_value": 230850.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_rc": {
+     "bbox": [
+      0.27273,
+      0.21474,
+      0.41478,
+      0.22936
+     ],
+     "page": 1,
+     "value": "25/00-1415056B23",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "25/00-1415056B23",
+     "evidence_quote": "25/00-1415056B23",
+     "original_value": "25/00-1415056B23",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "invoice_date": {
+     "bbox": [
+      0.27202,
+      0.14064,
+      0.3608,
+      0.15577
+     ],
+     "page": 1,
+     "value": "2026-11-10",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "2026-11-10",
+     "evidence_quote": "2026-11-10",
+     "original_value": "2026-11-10",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_nif": {
+     "bbox": [
+      0.27273,
+      0.17895,
+      0.41194,
+      0.19206
+     ],
+     "page": 1,
+     "value": "825475530208220",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "825475530208220",
+     "evidence_quote": "825475530208220",
+     "original_value": "825475530208220",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_nis": {
+     "bbox": [
+      0.27344,
+      0.19761,
+      0.41194,
+      0.21071
+     ],
+     "page": 1,
+     "value": "225926774981744",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "225926774981744",
+     "evidence_quote": "225926774981744",
+     "original_value": "225926774981744",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_name": {
+     "bbox": [
+      0.0902,
+      0.05696,
+      0.41052,
+      0.07813
+     ],
+     "page": 1,
+     "value": "SARL Numidia Informatique",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "SARL Numidia Informatique",
+     "evidence_quote": "SARL Numidia Informatique",
+     "original_value": "SARL Numidia Informatique",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "invoice_number": {
+     "bbox": [
+      0.27202,
+      0.12199,
+      0.39276,
+      0.13711
+     ],
+     "page": 1,
+     "value": "FAC-2026-5785",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "FAC-2026-5785",
+     "evidence_quote": "FAC-2026-5785",
+     "original_value": "FAC-2026-5785",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    }
+   },
+   "rule_results_json": [
+    {
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "supplier_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Supplier name must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "nif_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "",
+     "rule_id": "nif_format",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must have exactly 15 digits",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "",
+     "rule_id": "nis_format",
+     "skipped": false,
+     "severity": "warning",
+     "description": "NIS should have 15 digits",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "rc_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "RC number should be printed",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "invoice_number_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice number must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-10"
+     },
+     "message": "",
+     "rule_id": "invoice_date_not_future",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice date cannot be in the future",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-10"
+     },
+     "message": "",
+     "rule_id": "invoice_date_recent",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Invoice should be less than a year old",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "ttc_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Total TTC must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 1215000.0,
+       "amount_ttc": 1445850.0,
+       "amount_tva": 230850.0
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "message": "",
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "skipped": false,
+     "severity": "error",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 1215000.0,
+       "amount_tva": 230850.0
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "message": "",
+     "rule_id": "tva_rate_valid",
+     "skipped": false,
+     "severity": "warning",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "automation_blocker": false
+    },
+    {
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "stamp_present",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A company stamp (cachet) should be present",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "po_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A PO reference is expected",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "active_vendors",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "vendor_active",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "open_pos",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "skipped": false,
+     "severity": "error",
+     "description": "PO must be open and TTC within the approved total",
+     "automation_blocker": true
+    }
+   ],
+   "lookup_matches_json": {
+    "vendor_active": {
+     "row": {
+      "nif": "825475530208220",
+      "ville": "Constantine",
+      "statut": "active",
+      "raison_sociale": "SARL Numidia Informatique",
+      "plafond_annuel_da": 21371132.24
+     },
+     "field": "supplier_nif",
+     "query": "825475530208220",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "message": "",
+     "rule_id": "vendor_active",
+     "candidates": [
+      {
+       "key": "825475530208220",
+       "row": {
+        "nif": "825475530208220",
+        "ville": "Constantine",
+        "statut": "active",
+        "raison_sociale": "SARL Numidia Informatique",
+        "plafond_annuel_da": 21371132.24
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "94eb1456-5ec6-4802-9b25-baf992d4ebdb",
+     "latency_ms": 0.98,
+     "match_type": "exact",
+     "normalized": "825475530208220",
+     "matched_key": "825475530208220",
+     "dataset_name": "active_vendors",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.244195+00:00"
+    },
+    "po_open_and_within_budget": {
+     "row": {
+      "status": "open",
+      "po_number": "PO-2026-1105",
+      "vendor_nif": "825475530208220",
+      "approved_total_da": 1663728.0
+     },
+     "field": "po_number",
+     "query": "PO-2026-1105",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "compare": {
+      "left": 1445850.0,
+      "field": "amount_ttc",
+      "right": 1663728.0,
+      "column": "approved_total_da",
+      "operator": "<=",
+      "tolerance": 1.0
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "candidates": [
+      {
+       "key": "PO-2026-1105",
+       "row": {
+        "status": "open",
+        "po_number": "PO-2026-1105",
+        "vendor_nif": "825475530208220",
+        "approved_total_da": 1663728.0
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "5ec30d47-d04c-4152-98dd-6ba96efb615b",
+     "latency_ms": 1.26,
+     "match_type": "exact",
+     "normalized": "po20261105",
+     "matched_key": "PO-2026-1105",
+     "dataset_name": "open_pos",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.271642+00:00"
+    }
+   }
+  },
+  "invoices_scanned/s02_math_error_photocopy.pdf": {
+   "status": "NEEDS_REVIEW",
+   "processing_ms": 111675,
+   "retry_count": 1,
+   "extracted_json": {
+    "amount_ht": {
+     "bbox": [
+      0.8253,
+      0.36144,
+      0.91337,
+      0.37606
+     ],
+     "page": 1,
+     "value": 378200.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "378 200,00",
+     "evidence_quote": "378 200,00",
+     "original_value": 378200.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "has_stamp": {
+     "bbox": null,
+     "page": 1,
+     "value": true,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": null,
+     "evidence_quote": "CACHET",
+     "original_value": true,
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "po_number": {
+     "bbox": [
+      0.65413,
+      0.14972,
+      0.76635,
+      0.16383
+     ],
+     "page": 1,
+     "value": "PO-2026-1106",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "PO-2026-1106",
+     "evidence_quote": "PO-2026-1106",
+     "original_value": "PO-2026-1106",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "amount_ttc": {
+     "bbox": [
+      0.81536,
+      0.40428,
+      0.91408,
+      0.41991
+     ],
+     "page": 1,
+     "value": 447557.5,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "447 557,50",
+     "evidence_quote": "447 557,50",
+     "original_value": 447557.5,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "amount_tva": {
+     "bbox": [
+      0.83524,
+      0.38362,
+      0.91408,
+      0.39824
+     ],
+     "page": 1,
+     "value": 71858.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "71 858,00",
+     "evidence_quote": "71 858,00",
+     "original_value": 71858.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_rc": {
+     "bbox": null,
+     "page": 1,
+     "value": "1100-2953672B16",
+     "source": "ai",
+     "confidence": 0.5,
+     "grounded_text": null,
+     "evidence_quote": "RC 1100-2953672B16",
+     "original_value": "1100-2953672B16",
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "invoice_date": {
+     "bbox": [
+      0.38779,
+      0.15375,
+      0.47515,
+      0.16887
+     ],
+     "page": 1,
+     "value": "04/11/2026",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "04/11/2026",
+     "evidence_quote": "04/11/2026",
+     "original_value": "04/11/2026",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_nif": {
+     "bbox": null,
+     "page": 1,
+     "value": "511566275256890",
+     "source": "ai",
+     "confidence": 0.5,
+     "grounded_text": null,
+     "evidence_quote": "NIF 511566275256890",
+     "original_value": "511566275256890",
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "supplier_nis": {
+     "bbox": null,
+     "page": 1,
+     "value": "111616676307749",
+     "source": "ai",
+     "confidence": 0.5,
+     "grounded_text": null,
+     "evidence_quote": "NIS 111616676307749",
+     "original_value": "111616676307749",
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "supplier_name": {
+     "bbox": [
+      0.55328,
+      0.05243,
+      0.91621,
+      0.07511
+     ],
+     "page": 1,
+     "value": "EURL Hoggar Fournitures",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "EURL Hoggar Fournitures",
+     "evidence_quote": "EURL Hoggar Fournitures",
+     "original_value": "EURL Hoggar Fournitures",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "invoice_number": {
+     "bbox": [
+      0.12074,
+      0.15778,
+      0.22373,
+      0.1719
+     ],
+     "page": 1,
+     "value": "FAC/5075/26",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "FAC/5075/26",
+     "evidence_quote": "FAC/5075/26",
+     "original_value": "FAC/5075/26",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    }
+   },
+   "rule_results_json": [
+    {
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "supplier_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Supplier name must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "nif_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "",
+     "rule_id": "nif_format",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must have exactly 15 digits",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "",
+     "rule_id": "nis_format",
+     "skipped": false,
+     "severity": "warning",
+     "description": "NIS should have 15 digits",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "rc_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "RC number should be printed",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "invoice_number_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice number must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-04"
+     },
+     "message": "",
+     "rule_id": "invoice_date_not_future",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice date cannot be in the future",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-04"
+     },
+     "message": "",
+     "rule_id": "invoice_date_recent",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Invoice should be less than a year old",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "ttc_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Total TTC must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": false,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 378200.0,
+       "amount_ttc": 447557.5,
+       "amount_tva": 71858.0
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "message": "HT + TVA does not equal TTC (tolerance 1.00)",
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "skipped": false,
+     "severity": "error",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 378200.0,
+       "amount_tva": 71858.0
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "message": "",
+     "rule_id": "tva_rate_valid",
+     "skipped": false,
+     "severity": "warning",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "automation_blocker": false
+    },
+    {
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "stamp_present",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A company stamp (cachet) should be present",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "po_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A PO reference is expected",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 93.3,
+      "dataset": "active_vendors",
+      "match_type": "fuzzy"
+     },
+     "message": "",
+     "rule_id": "vendor_active",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "open_pos",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "skipped": false,
+     "severity": "error",
+     "description": "PO must be open and TTC within the approved total",
+     "automation_blocker": true
+    },
+    {
+     "type": "confidence",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": false,
+     "source": "confidence",
+     "details": {
+      "threshold": 0.85,
+      "confidence": 0.5
+     },
+     "message": "Low extraction confidence (50% < 85%)",
+     "rule_id": "confidence:supplier_nif",
+     "skipped": false,
+     "severity": "warning",
+     "description": "",
+     "automation_blocker": true
+    },
+    {
+     "type": "confidence",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": false,
+     "source": "confidence",
+     "details": {
+      "threshold": 0.85,
+      "confidence": 0.5
+     },
+     "message": "Low extraction confidence (50% < 85%)",
+     "rule_id": "confidence:supplier_nis",
+     "skipped": false,
+     "severity": "warning",
+     "description": "",
+     "automation_blocker": true
+    },
+    {
+     "type": "confidence",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": false,
+     "source": "confidence",
+     "details": {
+      "threshold": 0.85,
+      "confidence": 0.5
+     },
+     "message": "Low extraction confidence (50% < 85%)",
+     "rule_id": "confidence:supplier_rc",
+     "skipped": false,
+     "severity": "warning",
+     "description": "",
+     "automation_blocker": true
+    }
+   ],
+   "lookup_matches_json": {
+    "vendor_active": {
+     "row": {
+      "nif": "511566275258690",
+      "ville": "Tamanrasset",
+      "statut": "active",
+      "raison_sociale": "EURL Hoggar Fournitures",
+      "plafond_annuel_da": 23917318.54
+     },
+     "field": "supplier_nif",
+     "query": "511566275256890",
+     "score": 93.3,
+     "stale": false,
+     "passed": true,
+     "message": "",
+     "rule_id": "vendor_active",
+     "candidates": [
+      {
+       "key": "511566275258690",
+       "row": {
+        "nif": "511566275258690",
+        "ville": "Tamanrasset",
+        "statut": "active",
+        "raison_sociale": "EURL Hoggar Fournitures",
+        "plafond_annuel_da": 23917318.54
+       },
+       "score": 93.3
+      }
+     ],
+     "dataset_id": "94eb1456-5ec6-4802-9b25-baf992d4ebdb",
+     "latency_ms": 4.44,
+     "match_type": "fuzzy",
+     "normalized": "511566275256890",
+     "matched_key": "511566275258690",
+     "dataset_name": "active_vendors",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.244195+00:00"
+    },
+    "po_open_and_within_budget": {
+     "row": {
+      "status": "open",
+      "po_number": "PO-2026-1106",
+      "vendor_nif": "511566275258690",
+      "approved_total_da": 515692.0
+     },
+     "field": "po_number",
+     "query": "PO-2026-1106",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "compare": {
+      "left": 447557.5,
+      "field": "amount_ttc",
+      "right": 515692.0,
+      "column": "approved_total_da",
+      "operator": "<=",
+      "tolerance": 1.0
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "candidates": [
+      {
+       "key": "PO-2026-1106",
+       "row": {
+        "status": "open",
+        "po_number": "PO-2026-1106",
+        "vendor_nif": "511566275258690",
+        "approved_total_da": 515692.0
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "5ec30d47-d04c-4152-98dd-6ba96efb615b",
+     "latency_ms": 1.11,
+     "match_type": "exact",
+     "normalized": "po20261106",
+     "matched_key": "PO-2026-1106",
+     "dataset_name": "open_pos",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.271642+00:00"
+    }
+   }
+  },
+  "invoices_scanned/s03_no_stamp_photocopy.pdf": {
+   "status": "NEEDS_REVIEW",
+   "processing_ms": 94695,
+   "retry_count": 0,
+   "extracted_json": {
+    "amount_ht": {
+     "bbox": [
+      0.78624,
+      0.4305,
+      0.87802,
+      0.44461
+     ],
+     "page": 1,
+     "value": 772600.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "772 600,00",
+     "evidence_quote": "Total HT : 772 600,00 DA",
+     "original_value": 772600.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "has_stamp": {
+     "bbox": null,
+     "page": 1,
+     "value": false,
+     "source": "ai",
+     "confidence": 0.0,
+     "grounded_text": null,
+     "evidence_quote": null,
+     "original_value": false,
+     "grounding_score": null,
+     "model_confidence": 0.0
+    },
+    "po_number": {
+     "bbox": [
+      0.79703,
+      0.1235,
+      0.90556,
+      0.1351
+     ],
+     "page": 1,
+     "value": "PO-2026-1107",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "PO-2026-1107",
+     "evidence_quote": "Bon de commande : PO-2026-1107",
+     "original_value": "PO-2026-1107",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "amount_ttc": {
+     "bbox": [
+      0.77487,
+      0.47687,
+      0.87649,
+      0.4925
+     ],
+     "page": 1,
+     "value": 919394.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "919 394,00",
+     "evidence_quote": "Total TTC : 919 394,00 DA",
+     "original_value": 919394.0,
+     "grounding_score": 97.0,
+     "model_confidence": 0.9
+    },
+    "amount_tva": {
+     "bbox": [
+      0.78766,
+      0.45419,
+      0.8789,
+      0.46881
+     ],
+     "page": 1,
+     "value": 146794.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "146 794,00",
+     "evidence_quote": "TVA 19 % : 146 794,00 DA",
+     "original_value": 146794.0,
+     "grounding_score": 97.0,
+     "model_confidence": 0.9
+    },
+    "supplier_rc": {
+     "bbox": [
+      0.07173,
+      0.13308,
+      0.23438,
+      0.14468
+     ],
+     "page": 1,
+     "value": "09/00-4766902B22",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "RC:09/00-4766902B22",
+     "evidence_quote": "RC:09/00-4766902B22",
+     "original_value": "09/00-4766902B22",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "invoice_date": {
+     "bbox": [
+      0.76493,
+      0.10485,
+      0.90485,
+      0.11846
+     ],
+     "page": 1,
+     "value": "2026-11-19",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "Date:19/11/2026",
+     "evidence_quote": "Date:19/11/2026",
+     "original_value": "2026-11-19",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_nif": {
+     "bbox": [
+      0.24219,
+      0.13056,
+      0.40555,
+      0.14215
+     ],
+     "page": 1,
+     "value": "909726548333555",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "NIF:909726548333555",
+     "evidence_quote": "NIF:909726548333555",
+     "original_value": "909726548333555",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_nis": {
+     "bbox": [
+      0.07102,
+      0.1482,
+      0.23367,
+      0.1598
+     ],
+     "page": 1,
+     "value": "609828698924284",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "NIS:609828698924284",
+     "evidence_quote": "NIS:609828698924284",
+     "original_value": "609828698924284",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "supplier_name": {
+     "bbox": [
+      0.06889,
+      0.07007,
+      0.2912,
+      0.08721
+     ],
+     "page": 1,
+     "value": "SNC Benali et Fils",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "SNC Benali et Fils",
+     "evidence_quote": "SNC Benali et Fils",
+     "original_value": "SNC Benali et Fils",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "invoice_number": {
+     "bbox": [
+      0.84519,
+      0.08822,
+      0.90485,
+      0.10132
+     ],
+     "page": 1,
+     "value": "FA08613",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "FA08613",
+     "evidence_quote": "N° Facture : FA08613",
+     "original_value": "FA08613",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    }
+   },
+   "rule_results_json": [
+    {
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "supplier_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Supplier name must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "required",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "nif_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "",
+     "rule_id": "nif_format",
+     "skipped": false,
+     "severity": "error",
+     "description": "NIF must have exactly 15 digits",
+     "automation_blocker": true
+    },
+    {
+     "type": "regex",
+     "field": "supplier_nis",
+     "fields": [
+      "supplier_nis"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "pattern": "^\\d{15}$"
+     },
+     "message": "",
+     "rule_id": "nis_format",
+     "skipped": false,
+     "severity": "warning",
+     "description": "NIS should have 15 digits",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "supplier_rc",
+     "fields": [
+      "supplier_rc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "rc_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "RC number should be printed",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "invoice_number",
+     "fields": [
+      "invoice_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "invoice_number_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice number must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-19"
+     },
+     "message": "",
+     "rule_id": "invoice_date_not_future",
+     "skipped": false,
+     "severity": "error",
+     "description": "Invoice date cannot be in the future",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "invoice_date",
+     "fields": [
+      "invoice_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-19"
+     },
+     "message": "",
+     "rule_id": "invoice_date_recent",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Invoice should be less than a year old",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "ttc_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Total TTC must be present",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_ttc",
+     "fields": [
+      "amount_ht",
+      "amount_tva",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 772600.0,
+       "amount_ttc": 919394.0,
+       "amount_tva": 146794.0
+      },
+      "expression": "abs(amount_ht + amount_tva - amount_ttc) <= 1.0"
+     },
+     "message": "",
+     "rule_id": "ht_plus_tva_equals_ttc",
+     "skipped": false,
+     "severity": "error",
+     "description": "HT + TVA must equal TTC (±1.00)",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "amount_tva",
+     "fields": [
+      "amount_tva",
+      "amount_ht"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "amount_ht": 772600.0,
+       "amount_tva": 146794.0
+      },
+      "expression": "abs(amount_tva - amount_ht * 0.19) <= 1.0 or abs(amount_tva - amount_ht * 0.09) <= 1.0"
+     },
+     "message": "",
+     "rule_id": "tva_rate_valid",
+     "skipped": false,
+     "severity": "warning",
+     "description": "TVA should be 19% (standard) or 9% (reduced) of HT",
+     "automation_blocker": false
+    },
+    {
+     "type": "equals",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": false,
+     "source": "rule",
+     "details": {},
+     "message": "No company stamp (cachet) detected on the invoice",
+     "rule_id": "stamp_present",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A company stamp (cachet) should be present",
+     "automation_blocker": false
+    },
+    {
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "po_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "A PO reference is expected",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "supplier_nif",
+     "fields": [
+      "supplier_nif"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "active_vendors",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "vendor_active",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Supplier NIF must exist in the active vendors list",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number",
+      "amount_ttc"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "open_pos",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "skipped": false,
+     "severity": "error",
+     "description": "PO must be open and TTC within the approved total",
+     "automation_blocker": true
+    },
+    {
+     "type": "confidence",
+     "field": "has_stamp",
+     "fields": [
+      "has_stamp"
+     ],
+     "passed": false,
+     "source": "confidence",
+     "details": {
+      "threshold": 0.85,
+      "confidence": 0.0
+     },
+     "message": "Low extraction confidence (0% < 85%)",
+     "rule_id": "confidence:has_stamp",
+     "skipped": false,
+     "severity": "warning",
+     "description": "",
+     "automation_blocker": true
+    }
+   ],
+   "lookup_matches_json": {
+    "vendor_active": {
+     "row": {
+      "nif": "909726548333555",
+      "ville": "Blida",
+      "statut": "active",
+      "raison_sociale": "SNC Benali et Fils",
+      "plafond_annuel_da": 16963674.19
+     },
+     "field": "supplier_nif",
+     "query": "909726548333555",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "message": "",
+     "rule_id": "vendor_active",
+     "candidates": [
+      {
+       "key": "909726548333555",
+       "row": {
+        "nif": "909726548333555",
+        "ville": "Blida",
+        "statut": "active",
+        "raison_sociale": "SNC Benali et Fils",
+        "plafond_annuel_da": 16963674.19
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "94eb1456-5ec6-4802-9b25-baf992d4ebdb",
+     "latency_ms": 0.59,
+     "match_type": "exact",
+     "normalized": "909726548333555",
+     "matched_key": "909726548333555",
+     "dataset_name": "active_vendors",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.244195+00:00"
+    },
+    "po_open_and_within_budget": {
+     "row": {
+      "status": "open",
+      "po_number": "PO-2026-1107",
+      "vendor_nif": "909726548333555",
+      "approved_total_da": 1058304.0
+     },
+     "field": "po_number",
+     "query": "PO-2026-1107",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "compare": {
+      "left": 919394.0,
+      "field": "amount_ttc",
+      "right": 1058304.0,
+      "column": "approved_total_da",
+      "operator": "<=",
+      "tolerance": 1.0
+     },
+     "message": "",
+     "rule_id": "po_open_and_within_budget",
+     "candidates": [
+      {
+       "key": "PO-2026-1107",
+       "row": {
+        "status": "open",
+        "po_number": "PO-2026-1107",
+        "vendor_nif": "909726548333555",
+        "approved_total_da": 1058304.0
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "5ec30d47-d04c-4152-98dd-6ba96efb615b",
+     "latency_ms": 0.44,
+     "match_type": "exact",
+     "normalized": "po20261107",
+     "matched_key": "PO-2026-1107",
+     "dataset_name": "open_pos",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.271642+00:00"
+    }
+   }
+  },
+  "delivery_notes/n01_clean.pdf": {
+   "status": "NEEDS_REVIEW",
+   "processing_ms": 71440,
+   "retry_count": 0,
+   "extracted_json": {
+    "has_stamp": {
+     "bbox": null,
+     "page": 1,
+     "value": true,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": null,
+     "evidence_quote": "CACHET La Direction",
+     "original_value": true,
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "po_number": {
+     "bbox": [
+      0.24072,
+      0.15221,
+      0.3509,
+      0.16853
+     ],
+     "page": 1,
+     "value": "PO-2026-1108",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "PO-2026-1108",
+     "evidence_quote": "PO-2026-1108",
+     "original_value": "PO-2026-1108",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "carrier_name": {
+     "bbox": [
+      0.19588,
+      0.18925,
+      0.27991,
+      0.20557
+     ],
+     "page": 1,
+     "value": "Hodna Fret",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "Hodna Fret",
+     "evidence_quote": "Hodna Fret",
+     "original_value": "Hodna Fret",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "customer_name": {
+     "bbox": [
+      0.18935,
+      0.17073,
+      0.36488,
+      0.18705
+     ],
+     "page": 1,
+     "value": "SPA Atlas Industries",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "SPA Atlas Industries",
+     "evidence_quote": "SPA Atlas Industries",
+     "original_value": "SPA Atlas Industries",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "delivery_date": {
+     "bbox": [
+      0.22483,
+      0.1337,
+      0.30889,
+      0.15002
+     ],
+     "page": 1,
+     "value": "19/11/2026",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "19/11/2026",
+     "evidence_quote": "19/11/2026",
+     "original_value": "19/11/2026",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "has_signature": {
+     "bbox": null,
+     "page": 1,
+     "value": false,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": null,
+     "evidence_quote": "Signature du réceptionnaire",
+     "original_value": false,
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "supplier_name": {
+     "bbox": [
+      0.08571,
+      0.05628,
+      0.36674,
+      0.07918
+     ],
+     "page": 1,
+     "value": "SARL Tassili Emballages",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "SARL Tassili Emballages",
+     "evidence_quote": "SARL Tassili Emballages",
+     "original_value": "SARL Tassili Emballages",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "total_packages": {
+     "bbox": [
+      0.23134,
+      0.38965,
+      0.25002,
+      0.406
+     ],
+     "page": 1,
+     "value": 11.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "11",
+     "evidence_quote": "11",
+     "original_value": 11.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "total_quantity": {
+     "bbox": [
+      0.26682,
+      0.36945,
+      0.2855,
+      0.3858
+     ],
+     "page": 1,
+     "value": 33.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "33",
+     "evidence_quote": "33",
+     "original_value": 33.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "delivery_note_number": {
+     "bbox": [
+      0.14379,
+      0.11518,
+      0.25024,
+      0.1315
+     ],
+     "page": 1,
+     "value": "BL-2026-0300",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "BL-2026-0300",
+     "evidence_quote": "BL-2026-0300",
+     "original_value": "BL-2026-0300",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    }
+   },
+   "rule_results_json": [
+    {
+     "type": "required",
+     "field": "delivery_note_number",
+     "fields": [
+      "delivery_note_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "dn_number_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Delivery note number is missing",
+     "automation_blocker": true
+    },
+    {
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "dn_supplier_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Supplier is missing",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "delivery_date",
+     "fields": [
+      "delivery_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-19"
+     },
+     "message": "",
+     "rule_id": "dn_date_not_future",
+     "skipped": false,
+     "severity": "error",
+     "description": "Delivery date is missing or in the future",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "total_quantity",
+     "fields": [
+      "total_quantity"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "total_quantity": 33.0
+      },
+      "expression": "total_quantity > 0"
+     },
+     "message": "",
+     "rule_id": "dn_quantity_positive",
+     "skipped": false,
+     "severity": "error",
+     "description": "Total quantity must be greater than zero",
+     "automation_blocker": true
+    },
+    {
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "dn_po_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "PO number is missing",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "open_pos",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "dn_po_known",
+     "skipped": false,
+     "severity": "warning",
+     "description": "PO not found in open POs",
+     "automation_blocker": true
+    },
+    {
+     "type": "equals",
+     "field": "has_signature",
+     "fields": [
+      "has_signature"
+     ],
+     "passed": false,
+     "source": "rule",
+     "details": {},
+     "message": "Receiver signature not detected",
+     "rule_id": "dn_signed",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Receiver signature not detected",
+     "automation_blocker": true
+    }
+   ],
+   "lookup_matches_json": {
+    "dn_po_known": {
+     "row": {
+      "status": "open",
+      "po_number": "PO-2026-1108",
+      "vendor_nif": "019769030496798",
+      "approved_total_da": 650155.82
+     },
+     "field": "po_number",
+     "query": "PO-2026-1108",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "message": "",
+     "rule_id": "dn_po_known",
+     "candidates": [
+      {
+       "key": "PO-2026-1108",
+       "row": {
+        "status": "open",
+        "po_number": "PO-2026-1108",
+        "vendor_nif": "019769030496798",
+        "approved_total_da": 650155.82
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "c9f150e0-ed3a-488b-9f25-197aabc27f0a",
+     "latency_ms": 0.68,
+     "match_type": "exact",
+     "normalized": "po20261108",
+     "matched_key": "PO-2026-1108",
+     "dataset_name": "open_pos",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.311052+00:00"
+    }
+   }
+  },
+  "delivery_notes/n02_no_signature.pdf": {
+   "status": "NEEDS_REVIEW",
+   "processing_ms": 70950,
+   "retry_count": 0,
+   "extracted_json": {
+    "has_stamp": {
+     "bbox": null,
+     "page": 1,
+     "value": true,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": null,
+     "evidence_quote": "CACHET",
+     "original_value": true,
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "po_number": {
+     "bbox": [
+      0.20148,
+      0.15221,
+      0.31166,
+      0.16853
+     ],
+     "page": 1,
+     "value": "PO-2026-1109",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "PO-2026-1109",
+     "evidence_quote": "PO-2026-1109",
+     "original_value": "PO-2026-1109",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "carrier_name": {
+     "bbox": [
+      0.15105,
+      0.18925,
+      0.23507,
+      0.20557
+     ],
+     "page": 1,
+     "value": "Hodna Fret",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "Hodna Fret",
+     "evidence_quote": "Hodna Fret",
+     "original_value": "Hodna Fret",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "customer_name": {
+     "bbox": [
+      0.17067,
+      0.17073,
+      0.3462,
+      0.18705
+     ],
+     "page": 1,
+     "value": "SPA Atlas Industries",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "SPA Atlas Industries",
+     "evidence_quote": "SPA Atlas Industries",
+     "original_value": "SPA Atlas Industries",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "delivery_date": {
+     "bbox": [
+      0.19775,
+      0.1337,
+      0.28181,
+      0.15002
+     ],
+     "page": 1,
+     "value": "28/11/2026",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "28/11/2026",
+     "evidence_quote": "28/11/2026",
+     "original_value": "28/11/2026",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "has_signature": {
+     "bbox": null,
+     "page": 1,
+     "value": false,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": null,
+     "evidence_quote": "Receiver signature",
+     "original_value": false,
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "supplier_name": {
+     "bbox": [
+      0.08571,
+      0.05628,
+      0.38365,
+      0.07918
+     ],
+     "page": 1,
+     "value": "SPA Mitidja Agro-Industrie",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "SPA Mitidja Agro-Industrie",
+     "evidence_quote": "SPA Mitidja Agro-Industrie",
+     "original_value": "SPA Mitidja Agro-Industrie",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "total_packages": {
+     "bbox": [
+      0.17349,
+      0.36439,
+      0.19217,
+      0.38075
+     ],
+     "page": 1,
+     "value": 11.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "11",
+     "evidence_quote": "11",
+     "original_value": 11.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "total_quantity": {
+     "bbox": [
+      0.28455,
+      0.34419,
+      0.30323,
+      0.36055
+     ],
+     "page": 1,
+     "value": 32.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "32",
+     "evidence_quote": "32",
+     "original_value": 32.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "delivery_note_number": {
+     "bbox": [
+      0.22856,
+      0.11518,
+      0.33501,
+      0.1315
+     ],
+     "page": 1,
+     "value": "BL-2026-0302",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "BL-2026-0302",
+     "evidence_quote": "BL-2026-0302",
+     "original_value": "BL-2026-0302",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    }
+   },
+   "rule_results_json": [
+    {
+     "type": "required",
+     "field": "delivery_note_number",
+     "fields": [
+      "delivery_note_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "dn_number_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Delivery note number is missing",
+     "automation_blocker": true
+    },
+    {
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "dn_supplier_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Supplier is missing",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "delivery_date",
+     "fields": [
+      "delivery_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-28"
+     },
+     "message": "",
+     "rule_id": "dn_date_not_future",
+     "skipped": false,
+     "severity": "error",
+     "description": "Delivery date is missing or in the future",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "total_quantity",
+     "fields": [
+      "total_quantity"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "total_quantity": 32.0
+      },
+      "expression": "total_quantity > 0"
+     },
+     "message": "",
+     "rule_id": "dn_quantity_positive",
+     "skipped": false,
+     "severity": "error",
+     "description": "Total quantity must be greater than zero",
+     "automation_blocker": true
+    },
+    {
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "dn_po_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "PO number is missing",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "open_pos",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "dn_po_known",
+     "skipped": false,
+     "severity": "warning",
+     "description": "PO not found in open POs",
+     "automation_blocker": true
+    },
+    {
+     "type": "equals",
+     "field": "has_signature",
+     "fields": [
+      "has_signature"
+     ],
+     "passed": false,
+     "source": "rule",
+     "details": {},
+     "message": "Receiver signature not detected",
+     "rule_id": "dn_signed",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Receiver signature not detected",
+     "automation_blocker": true
+    }
+   ],
+   "lookup_matches_json": {
+    "dn_po_known": {
+     "row": {
+      "status": "open",
+      "po_number": "PO-2026-1109",
+      "vendor_nif": "109907304482332",
+      "approved_total_da": 1920740.03
+     },
+     "field": "po_number",
+     "query": "PO-2026-1109",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "message": "",
+     "rule_id": "dn_po_known",
+     "candidates": [
+      {
+       "key": "PO-2026-1109",
+       "row": {
+        "status": "open",
+        "po_number": "PO-2026-1109",
+        "vendor_nif": "109907304482332",
+        "approved_total_da": 1920740.03
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "c9f150e0-ed3a-488b-9f25-197aabc27f0a",
+     "latency_ms": 0.63,
+     "match_type": "exact",
+     "normalized": "po20261109",
+     "matched_key": "PO-2026-1109",
+     "dataset_name": "open_pos",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.311052+00:00"
+    }
+   }
+  },
+  "delivery_notes/n03_clean_new_layout.pdf": {
+   "status": "NEEDS_REVIEW",
+   "processing_ms": 72025,
+   "retry_count": 0,
+   "extracted_json": {
+    "has_stamp": {
+     "bbox": null,
+     "page": 1,
+     "value": true,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": null,
+     "evidence_quote": "CACHET La Direction",
+     "original_value": true,
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "po_number": {
+     "bbox": [
+      0.21101,
+      0.17474,
+      0.31569,
+      0.19024
+     ],
+     "page": 1,
+     "value": "PO-2026-1110",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "PO-2026-1110",
+     "evidence_quote": "PO-2026-1110",
+     "original_value": "PO-2026-1110",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "carrier_name": {
+     "bbox": [
+      0.18085,
+      0.19326,
+      0.26068,
+      0.20876
+     ],
+     "page": 1,
+     "value": "Hodna Fret",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "Hodna Fret",
+     "evidence_quote": "Transporteur : Hodna Fret",
+     "original_value": "Hodna Fret",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "customer_name": {
+     "bbox": [
+      0.13029,
+      0.15622,
+      0.29705,
+      0.17172
+     ],
+     "page": 1,
+     "value": "SPA Atlas Industries",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "SPA Atlas Industries",
+     "evidence_quote": "SPA Atlas Industries",
+     "original_value": "SPA Atlas Industries",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "delivery_date": {
+     "bbox": [
+      0.71582,
+      0.10571,
+      0.90476,
+      0.12122
+     ],
+     "page": 1,
+     "value": "2026-11-28",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "Livré le 28 novembre 2026",
+     "evidence_quote": "Livré le 28 novembre 2026",
+     "original_value": "2026-11-28",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "has_signature": {
+     "bbox": null,
+     "page": 1,
+     "value": false,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": null,
+     "evidence_quote": "Visa et signature du client",
+     "original_value": false,
+     "grounding_score": null,
+     "model_confidence": 0.9
+    },
+    "supplier_name": {
+     "bbox": [
+      0.09524,
+      0.05755,
+      0.34398,
+      0.07881
+     ],
+     "page": 1,
+     "value": "EURL Cirta Bureautique",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "EURL Cirta Bureautique",
+     "evidence_quote": "EURL Cirta Bureautique",
+     "original_value": "EURL Cirta Bureautique",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "total_packages": {
+     "bbox": [
+      0.14648,
+      0.3947,
+      0.15582,
+      0.41105
+     ],
+     "page": 1,
+     "value": 6.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "6",
+     "evidence_quote": "Colis : 6",
+     "original_value": 6.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "total_quantity": {
+     "bbox": [
+      0.18477,
+      0.37113,
+      0.20345,
+      0.38748
+     ],
+     "page": 1,
+     "value": 46.0,
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "46",
+     "evidence_quote": "Total livré : 46",
+     "original_value": 46.0,
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    },
+    "delivery_note_number": {
+     "bbox": [
+      0.80821,
+      0.08366,
+      0.90476,
+      0.10165
+     ],
+     "page": 1,
+     "value": "BL/26/0305",
+     "source": "ai",
+     "confidence": 0.9,
+     "grounded_text": "BL/26/0305",
+     "evidence_quote": "BL/26/0305",
+     "original_value": "BL/26/0305",
+     "grounding_score": 100.0,
+     "model_confidence": 0.9
+    }
+   },
+   "rule_results_json": [
+    {
+     "type": "required",
+     "field": "delivery_note_number",
+     "fields": [
+      "delivery_note_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "dn_number_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Delivery note number is missing",
+     "automation_blocker": true
+    },
+    {
+     "type": "required",
+     "field": "supplier_name",
+     "fields": [
+      "supplier_name"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "dn_supplier_required",
+     "skipped": false,
+     "severity": "error",
+     "description": "Supplier is missing",
+     "automation_blocker": true
+    },
+    {
+     "type": "date_window",
+     "field": "delivery_date",
+     "fields": [
+      "delivery_date"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "today": "2026-12-04",
+      "parsed_date": "2026-11-28"
+     },
+     "message": "",
+     "rule_id": "dn_date_not_future",
+     "skipped": false,
+     "severity": "error",
+     "description": "Delivery date is missing or in the future",
+     "automation_blocker": true
+    },
+    {
+     "type": "formula",
+     "field": "total_quantity",
+     "fields": [
+      "total_quantity"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "values": {
+       "total_quantity": 46.0
+      },
+      "expression": "total_quantity > 0"
+     },
+     "message": "",
+     "rule_id": "dn_quantity_positive",
+     "skipped": false,
+     "severity": "error",
+     "description": "Total quantity must be greater than zero",
+     "automation_blocker": true
+    },
+    {
+     "type": "required",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {},
+     "message": "",
+     "rule_id": "dn_po_required",
+     "skipped": false,
+     "severity": "warning",
+     "description": "PO number is missing",
+     "automation_blocker": true
+    },
+    {
+     "type": "csv_lookup",
+     "field": "po_number",
+     "fields": [
+      "po_number"
+     ],
+     "passed": true,
+     "source": "rule",
+     "details": {
+      "score": 100.0,
+      "dataset": "open_pos",
+      "match_type": "exact"
+     },
+     "message": "",
+     "rule_id": "dn_po_known",
+     "skipped": false,
+     "severity": "warning",
+     "description": "PO not found in open POs",
+     "automation_blocker": true
+    },
+    {
+     "type": "equals",
+     "field": "has_signature",
+     "fields": [
+      "has_signature"
+     ],
+     "passed": false,
+     "source": "rule",
+     "details": {},
+     "message": "Receiver signature not detected",
+     "rule_id": "dn_signed",
+     "skipped": false,
+     "severity": "warning",
+     "description": "Receiver signature not detected",
+     "automation_blocker": true
+    }
+   ],
+   "lookup_matches_json": {
+    "dn_po_known": {
+     "row": {
+      "status": "open",
+      "po_number": "PO-2026-1110",
+      "vendor_nif": "825928093651530",
+      "approved_total_da": 1619701.94
+     },
+     "field": "po_number",
+     "query": "PO-2026-1110",
+     "score": 100.0,
+     "stale": false,
+     "passed": true,
+     "message": "",
+     "rule_id": "dn_po_known",
+     "candidates": [
+      {
+       "key": "PO-2026-1110",
+       "row": {
+        "status": "open",
+        "po_number": "PO-2026-1110",
+        "vendor_nif": "825928093651530",
+        "approved_total_da": 1619701.94
+       },
+       "score": 100.0
+      }
+     ],
+     "dataset_id": "c9f150e0-ed3a-488b-9f25-197aabc27f0a",
+     "latency_ms": 0.81,
+     "match_type": "exact",
+     "normalized": "po20261110",
+     "matched_key": "PO-2026-1110",
+     "dataset_name": "open_pos",
+     "days_since_update": 0.0,
+     "dataset_updated_at": "2026-12-04T18:09:18.311052+00:00"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,439 @@
+@import "tailwindcss";
+
+/*
+ * Conforma — 4-Plane Architectural Enterprise Color System (Dark + White Mode)
+ *
+ * Distinct architectural layers so every structural zone & section reads instantly:
+ *   Plane 0 (Desk / Canvas)   : Deep obsidian (#0c0f15) / Cool drafting tint (#edf1f7)
+ *   Plane 1 (App Chrome)      : Conforma Navy topbar (#101d32 / #13294B) + Cool slate sidebar (#171c26 / #e4eaf3)
+ *   Plane 2 (Content Sheets)  : Elevated cards & floating rows (#1b212e / #ffffff) with crisp borders
+ *   Plane 3 (Headers & Wells) : Banded card/table headers (#222a3a / #f4f7fb) & recessed inner wells (#11151e / #eef2f8)
+ *
+ * Brand rule: Green (#19A974 / #2BD18A) is reserved strictly for valid / passed / secure states.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Plane 1: Conforma Navy Topbar Crown (always crisp white ink on deep brand navy) */
+  --surface-topbar: #101d32;
+  --topbar-border: #223554;
+  --topbar-text: #ffffff;
+  --topbar-text-muted: #b4c4dc;
+  --topbar-hover: #1b2f4d;
+  --topbar-control-bg: #172945;
+  --topbar-control-border: #2c466d;
+  --topbar-tab-active: #4da3f5;
+
+  /* Plane 1b: Left Queue Navigation Rail */
+  --surface-sidebar: #161b25;
+  --border-chrome: #252f42;
+
+  /* Plane 0: Recessed Workspace Canvas */
+  --surface-canvas: #0c0f15;
+  --surface-page-header: #131822;
+  --surface-doc-stage: #0b0e14;
+
+  /* Plane 2: Elevated Content Cards & Floating Table Row Strips */
+  --surface-row: #1b212e;
+  --surface-row-hover: #222a3a;
+
+  /* Plane 3: Banded Card/Table Headers, Interactive Elevated & Recessed Wells */
+  --surface-header: #222a3a;
+  --surface-elevated: #273042;
+  --surface-hover: #293346;
+  --surface-well: #121620;
+  --surface-input: #10141d;
+  --surface-pill: #2a3344;
+  --surface-pill-hover: #354156;
+  --surface-badge: #273144;
+  --surface-btn-hover: #1c2c42;
+
+  /* Borders & Separators */
+  --border-subtle: #273042;
+  --border-default: #354157;
+  --border-strong: #4d5d7a;
+  --border-dashed: #344159;
+  --border-dashed-hover: #4da3f5;
+  --border-btn-outline: #385578;
+  --border-btn-outline-hover: #5c8bc2;
+
+  /* Primary Cobalt / Brand Blue Accent */
+  --accent-primary: #0067c3;
+  --accent-primary-hover: #1479d4;
+  --accent-primary-active: #055ba6;
+  --accent-primary-subtle: #153558;
+  --accent-primary-text: #5cb0ff;
+
+  /* Neutral Text Hierarchy */
+  --text-strong: #f8fafc;
+  --text-slate-50: #f1f5f9;
+  --text-slate-100: #e2e8f0;
+  --text-slate-200: #cbd5e1;
+  --text-slate-300: #9fb0c7;
+  --text-slate-400: #7f91ab;
+  --text-slate-500: #63748d;
+  --text-slate-600: #4c5b73;
+  --text-slate-700: #334057;
+  --text-slate-800: #1f2736;
+  --text-slate-900: #161b25;
+  --text-slate-950: #0c0f15;
+
+  /* Conforma Semantic Statuses (green strictly for valid/passed) */
+  --status-valid-300: #5ce0a3;
+  --status-valid-400: #2bd18a;
+  --status-valid-500: #19a974;
+  --status-valid-600: #159163;
+  --status-valid-700: #107650;
+
+  --status-warn-100: #fdecc8;
+  --status-warn-200: #f7d68d;
+  --status-warn-300: #f0b643;
+  --status-warn-400: #e8a317;
+  --status-warn-500: #c4850c;
+
+  --status-err-100: #fcd7d7;
+  --status-err-200: #f6b0b0;
+  --status-err-300: #f06e6e;
+  --status-err-400: #e35656;
+  --status-err-500: #d64545;
+  --status-err-600: #b83232;
+
+  --status-info-200: #a5d0fb;
+  --status-info-300: #73b6f9;
+  --status-info-400: #5cb0ff;
+  --status-info-500: #0067c3;
+
+  /* Controls & Depth */
+  --checkbox-border: #4d5d7a;
+  --checkbox-border-hover: #7f91ab;
+  --scrollbar-thumb: #313c52;
+  --scrollbar-thumb-hover: #465675;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-modal: 0 20px 56px rgb(0 0 0 / 0.72), 0 0 0 1px rgb(255 255 255 / 0.07);
+  --shadow-toast: 0 10px 28px rgb(0 0 0 / 0.6);
+  --shadow-page: 0 2px 8px rgb(0 0 0 / 0.45), 0 18px 46px -12px rgb(0 0 0 / 0.78);
+
+  /* Typography */
+  --font-ui: "Manrope Variable", "IBM Plex Sans Arabic", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-code: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii (restrained enterprise geometry) */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-pill: 9999px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Plane 1: Official Conforma Brand Navy Topbar (#13294B) */
+  --surface-topbar: #13294b;
+  --topbar-border: #0d1f3a;
+  --topbar-text: #ffffff;
+  --topbar-text-muted: #c2d2ea;
+  --topbar-hover: #1d3b69;
+  --topbar-control-bg: #1a355e;
+  --topbar-control-border: #335587;
+  --topbar-tab-active: #5cb0ff;
+
+  /* Plane 1b: Distinct Cool Architectural Slate Sidebar */
+  --surface-sidebar: #e4eaf3;
+  --border-chrome: #c7d3e3;
+
+  /* Plane 0: Crisp Cool Drafting Canvas */
+  --surface-canvas: #edf1f7;
+  --surface-page-header: #ffffff;
+  --surface-doc-stage: #dde3ed;
+
+  /* Plane 2: Pure White Content Cards & Floating Table Rows */
+  --surface-row: #ffffff;
+  --surface-row-hover: #f5f8fd;
+
+  /* Plane 3: Banded Card/Table Headers & Recessed Inner Wells */
+  --surface-header: #f3f6fb;
+  --surface-elevated: #e8eef7;
+  --surface-hover: #dce4f0;
+  --surface-well: #f1f5fa;
+  --surface-input: #ffffff;
+  --surface-pill: #e7edf5;
+  --surface-pill-hover: #d8e1ee;
+  --surface-badge: #d6e0ee;
+  --surface-btn-hover: #ebf3fc;
+
+  /* Crisp Structural Borders */
+  --border-subtle: #d3dce8;
+  --border-default: #bcc8da;
+  --border-strong: #8fa1ba;
+  --border-dashed: #b5c4d8;
+  --border-dashed-hover: #0067c3;
+  --border-btn-outline: #9db4cf;
+  --border-btn-outline-hover: #0067c3;
+
+  /* Primary Brand & Action Blue */
+  --accent-primary: #0067c3;
+  --accent-primary-hover: #0057a6;
+  --accent-primary-active: #004a8f;
+  --accent-primary-subtle: #e2effc;
+  --accent-primary-text: #0057a6;
+
+  /* Crisp Ink Hierarchy */
+  --text-strong: #0f1d33;
+  --text-slate-50: #13294b;
+  --text-slate-100: #1c2c44;
+  --text-slate-200: #30425c;
+  --text-slate-300: #485b76;
+  --text-slate-400: #5a6d87;
+  --text-slate-500: #7487a1;
+  --text-slate-600: #93a3ba;
+  --text-slate-700: #c5d1e2;
+  --text-slate-800: #e5ebf3;
+  --text-slate-900: #f3f6fa;
+  --text-slate-950: #ffffff;
+
+  /* Semantic Statuses (high contrast on light surfaces) */
+  --status-valid-300: #128057;
+  --status-valid-400: #128057;
+  --status-valid-500: #19a974;
+  --status-valid-600: #138a5e;
+  --status-valid-700: #0f6e4b;
+
+  --status-warn-100: #783b07;
+  --status-warn-200: #924709;
+  --status-warn-300: #b25c07;
+  --status-warn-400: #d98f0d;
+  --status-warn-500: #b47306;
+
+  --status-err-100: #7f1d1d;
+  --status-err-200: #9c1f1f;
+  --status-err-300: #c42d2d;
+  --status-err-400: #d64545;
+  --status-err-500: #d64545;
+  --status-err-600: #b83232;
+
+  --status-info-200: #004c91;
+  --status-info-300: #0058a8;
+  --status-info-400: #0067c3;
+  --status-info-500: #0067c3;
+
+  /* Controls & Depth */
+  --checkbox-border: #96a8c0;
+  --checkbox-border-hover: #485b76;
+  --scrollbar-thumb: #becad9;
+  --scrollbar-thumb-hover: #96a8c0;
+  --shadow-card: 0 1px 2px rgb(19 41 75 / 0.06);
+  --shadow-modal: 0 22px 54px rgb(19 41 75 / 0.22), 0 0 0 1px rgb(19 41 75 / 0.10);
+  --shadow-toast: 0 10px 26px rgb(19 41 75 / 0.14);
+  --shadow-page: 0 2px 8px rgb(19 41 75 / 0.12), 0 16px 38px -10px rgb(19 41 75 / 0.20);
+}
+
+@theme inline {
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
+
+  /* Surface tokens */
+  --color-cf-bg: var(--surface-canvas);
+  --color-cf-page-header: var(--surface-page-header);
+  --color-cf-row: var(--surface-row);
+  --color-cf-row-hover: var(--surface-row-hover);
+  --color-cf-header: var(--surface-header);
+  --color-cf-well: var(--surface-well);
+  --color-cf-panel: var(--surface-sidebar);
+  --color-cf-topbar: var(--surface-topbar);
+  --color-cf-topbar-border: var(--topbar-border);
+  --color-cf-topbar-text: var(--topbar-text);
+  --color-cf-topbar-muted: var(--topbar-text-muted);
+  --color-cf-topbar-hover: var(--topbar-hover);
+  --color-cf-topbar-ctrl: var(--topbar-control-bg);
+  --color-cf-topbar-ctrl-border: var(--topbar-control-border);
+  --color-cf-topbar-active: var(--topbar-tab-active);
+  --color-cf-card: var(--surface-row);
+  --color-cf-elevated: var(--surface-elevated);
+  --color-cf-hover: var(--surface-hover);
+  --color-cf-active: var(--accent-primary-subtle);
+  --color-cf-pill: var(--surface-pill);
+  --color-cf-badge: var(--surface-badge);
+  --color-cf-input: var(--surface-input);
+  --color-cf-btn-hover: var(--surface-btn-hover);
+
+  /* Border tokens */
+  --color-cf-chrome-line: var(--border-chrome);
+  --color-cf-line: var(--border-subtle);
+  --color-cf-line-strong: var(--border-default);
+  --color-cf-input-hover: var(--border-strong);
+  --color-cf-dashed: var(--border-dashed);
+  --color-cf-dashed-hover: var(--border-dashed-hover);
+  --color-cf-outline: var(--border-btn-outline);
+  --color-cf-outline-hover: var(--border-btn-outline-hover);
+
+  /* Brand Accent & Strong Emphasis Ink */
+  --color-cf-strong: var(--text-strong);
+  --color-cf-500: var(--accent-primary);
+  --color-cf-600: var(--accent-primary-active);
+  --color-cf-400: var(--accent-primary-text);
+  --color-cf-700: var(--accent-primary-subtle);
+  --color-cf-900: #13294b;
+  --color-cf-950: #0c0f15;
+
+  /* Neutral text scale */
+  --color-slate-50: var(--text-slate-50);
+  --color-slate-100: var(--text-slate-100);
+  --color-slate-200: var(--text-slate-200);
+  --color-slate-300: var(--text-slate-300);
+  --color-slate-400: var(--text-slate-400);
+  --color-slate-500: var(--text-slate-500);
+  --color-slate-600: var(--text-slate-600);
+  --color-slate-700: var(--text-slate-700);
+  --color-slate-800: var(--text-slate-800);
+  --color-slate-900: var(--text-slate-900);
+  --color-slate-950: var(--text-slate-950);
+
+  /* Semantic statuses */
+  --color-valid-300: var(--status-valid-300);
+  --color-valid-400: var(--status-valid-400);
+  --color-valid-500: var(--status-valid-500);
+  --color-valid-600: var(--status-valid-600);
+  --color-valid-700: var(--status-valid-700);
+
+  --color-warn-100: var(--status-warn-100);
+  --color-warn-200: var(--status-warn-200);
+  --color-warn-300: var(--status-warn-300);
+  --color-warn-400: var(--status-warn-400);
+  --color-warn-500: var(--status-warn-500);
+
+  --color-err-100: var(--status-err-100);
+  --color-err-200: var(--status-err-200);
+  --color-err-300: var(--status-err-300);
+  --color-err-400: var(--status-err-400);
+  --color-err-500: var(--status-err-500);
+  --color-err-600: var(--status-err-600);
+
+  --color-info-200: var(--status-info-200);
+  --color-info-300: var(--status-info-300);
+  --color-info-400: var(--status-info-400);
+  --color-info-500: var(--status-info-500);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--text-slate-100);
+  font-family: var(--font-ui);
+  font-feature-settings: "tnum" 1, "kern" 1;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgb(0 103 195 / 0.28);
+  color: var(--text-strong);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimal enterprise scrollbars */
+.cf-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.cf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cf-scroll::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+.cf-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Dense row-separated table: elevated floating strips with crisp 1px edges in BOTH modes */
+.cf-dense-table {
+  border-collapse: separate;
+  border-spacing: 0 5px;
+}
+.cf-dense-table tbody tr td {
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.cf-dense-table tbody tr td:first-child {
+  border-left: 1px solid var(--border-subtle);
+}
+.cf-dense-table tbody tr td:last-child {
+  border-right: 1px solid var(--border-subtle);
+}
+
+/* Subtle architectural card elevation */
+.cf-card-depth {
+  box-shadow: var(--shadow-card);
+}
+
+/* Minimal enterprise checkbox */
+.cf-checkbox {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--checkbox-border);
+  border-radius: 2px;
+  background-color: transparent;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  transition: border-color 120ms, background-color 120ms;
+}
+.cf-checkbox:hover {
+  border-color: var(--checkbox-border-hover);
+}
+.cf-checkbox:checked {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.2 6.2 4.8 8.8 9.8 3.2'/%3E%3C/svg%3E");
+  background-size: 10px 10px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Neutral scan mat behind document page */
+.cf-canvas-bg {
+  background-color: var(--surface-doc-stage);
+}
+
+.cf-page-shadow {
+  box-shadow: var(--shadow-page);
+}
+
+@keyframes connector-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+.cf-connector-flow {
+  animation: connector-flow 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-connector-flow,
+  .animate-spin,
+  .animate-pulse {
+    animation: none !important;
+  }
+}

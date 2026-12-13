@@ -1,0 +1,46 @@
+# Conforma — infrastructure only (PostgreSQL 16 + Redis 7).
+# Ports are bound to 127.0.0.1 so neither service is reachable from the LAN.
+# The Python backend, Celery worker and Next.js frontend run on the host inside
+# the `conforma` Conda environment; Ollama runs natively on the host.
+
+name: conforma
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: conforma-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-conforma}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-conforma}
+      POSTGRES_DB: ${POSTGRES_DB:-conforma}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Enables pg_trgm and creates the <db>_test database on first boot.
+      - ./scripts/init_postgres.sql:/docker-entrypoint-initdb.d/01_extensions.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-conforma} -d ${POSTGRES_DB:-conforma}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7
+    container_name: conforma-redis
+    restart: unless-stopped
+    # No persistence: the broker only ever carries run IDs, never document data.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:
+    # Override PG_VOLUME to keep using a database volume created under another name.
+    name: ${PG_VOLUME:-conforma_pgdata}
